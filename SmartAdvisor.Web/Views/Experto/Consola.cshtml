@@ -1,0 +1,33 @@
+@model ConsolaVm
+@{
+    ViewData["Title"] = "Consola lógica";
+    var ejemplos = new[] { "recomienda(ana, E)", "requiere(M, P)", "sugerida(ana, M)", "necesaria(ana, ia, M)", "falta(ana, M, P)" };
+}
+<div class="encabezado"><div><h1>Consola lógica</h1><p class="sub">Haz consultas directas al motor de inferencia, como en Prolog.</p></div></div>
+<section class="tarjeta">
+    <form method="get" class="consola-caja"><span class="pr">?-</span><input type="text" name="q" value="@Model.Consulta" placeholder="recomienda(ana, E)" autocomplete="off" /><button class="boton azul peq" type="submit">Consultar</button></form>
+    <div class="chips">@foreach (var q in ejemplos) { <span class="chip ej" data-q="@q">@q</span> }</div>
+    @if (Model.Error is string er) { <div class="aviso mal">@er</div> }
+</section>
+@if (Model.Respuesta is { } r)
+{
+    <section class="tarjeta">
+        <h2>@(r.Demostrada ? $"{r.Soluciones.Count} solución(es)" : "false.") <em>@r.Consulta</em></h2>
+        @{ var i = 0; }
+        @foreach (var s in r.Soluciones)
+        {
+            <div class="sol" style="--i:@(i++)">
+                @if (s.Valores.Count == 0) { <b>true.</b> }
+                else { <b>@string.Join(", ", s.Valores.Select(v => $"{v.Key} = {Model.Base.NombreDe(v.Value)}"))</b> }
+                <pre>@s.Prueba</pre>
+            </div>
+        }
+    </section>
+}
+<section class="tarjeta revelar">
+    <h2>Reglas de la base <em>las recursivas van resaltadas</em></h2>
+    @foreach (var c in Model.Base.Reglas)
+    {
+        <div class="clausula @(SmartAdvisor.Core.Experto.SistemaExperto.EsRecursiva(c) ? "rec" : "")">@c.ToString()<small>@c.Id · @c.Descripcion</small></div>
+    }
+</section>

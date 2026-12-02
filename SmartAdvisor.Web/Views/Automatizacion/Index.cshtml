@@ -1,0 +1,42 @@
+@model AutomatizacionVm
+@{ ViewData["Title"] = "Automatización"; }
+<div class="encabezado">
+    <div><h1>Automatización con Azure Logic Apps</h1><p class="sub">Nuevo alumno → recalcular trayectoria → generar plan académico.</p></div>
+    <span class="sello-origen @(Model.HayLogicApp ? "" : "local")">@(Model.HayLogicApp ? "Logic App conectada" : "Modo local (sin URL de Logic App)")</span>
+</div>
+<section class="tarjeta">
+    <h2>El flujo <em>trigger HTTP → acciones → respuesta</em></h2>
+    <div class="flujo">
+        <div class="caja"><i>1</i><div>Nuevo alumno<small>Disparador HTTP</small></div></div><span class="sig">→</span>
+        <div class="caja"><i>2</i><div>Recalcular trayectoria<small>Function · /api/experto</small></div></div><span class="sig">→</span>
+        <div class="caja"><i>3</i><div>Generar plan académico<small>Function · /api/plan</small></div></div><span class="sig">→</span>
+        <div class="caja"><i>4</i><div>Responder<small>Plan + pasos</small></div></div>
+    </div>
+</section>
+<section class="tarjeta">
+    <h2>Ejecutar el flujo para un alumno</h2>
+    <form method="post" asp-action="Ejecutar" class="filtros">
+        @Html.AntiForgeryToken()
+        <label>Alumno
+            <select name="alumnoId">@foreach (var a in Model.Alumnos) { <option value="@a.Id">@a.Nombre (@a.Id)</option> }</select>
+        </label>
+        <button class="boton azul" type="submit">Disparar flujo</button>
+        <a class="boton sec" asp-controller="Alumnos" asp-action="Crear">Dar de alta alumno nuevo</a>
+    </form>
+    <p class="nota">Al crear un alumno en el sistema, el flujo se dispara solo.</p>
+</section>
+<section class="tarjeta">
+    <h2>Historial <em>últimas @Model.Historial.Count ejecuciones</em></h2>
+    @if (Model.Historial.Count == 0) { <p class="vacio">Aún no hay ejecuciones.</p> }
+    else
+    {
+        <table><thead><tr><th>Ejecución</th><th>Alumno</th><th>Disparador</th><th>Origen</th><th>Estado</th><th></th></tr></thead><tbody>
+        @foreach (var e in Model.Historial)
+        {
+            <tr><td><code>@e.Id</code><br /><small class="nota">@e.Inicio</small></td><td>@e.Alumno</td><td>@e.Disparador</td><td>@e.Origen</td>
+                <td><span class="insignia @(e.Estado == "completada" ? "recomendada" : "bloqueada")">@e.Estado</span></td>
+                <td class="acciones"><a asp-action="Detalle" asp-route-id="@e.Id">Ver</a></td></tr>
+        }
+        </tbody></table>
+    }
+</section>

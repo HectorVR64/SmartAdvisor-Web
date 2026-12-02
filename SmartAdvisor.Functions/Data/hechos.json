@@ -23,7 +23,47 @@
     "mat_402": "Visión Computacional",
     "esp_ia": "Inteligencia Artificial",
     "esp_des": "Desarrollo de Software",
-    "esp_dat": "Ciencia de Datos"
+    "esp_dat": "Ciencia de Datos",
+    "t_control": "Variables y estructuras de control",
+    "act_control": "Resolver 10 ejercicios de ciclos y condicionales",
+    "t_funciones": "Funciones y arreglos",
+    "act_funciones": "Programar un menú con funciones y arreglos",
+    "t_clases": "Clases y objetos",
+    "act_clases": "Modelar 3 clases con atributos y métodos",
+    "t_herencia": "Herencia y polimorfismo",
+    "act_herencia": "Implementar una jerarquía con herencia e interfaces",
+    "t_probabilidad": "Probabilidad básica y eventos",
+    "act_probabilidad": "Resolver 10 problemas de probabilidad con diagrama de árbol",
+    "t_descriptiva": "Estadística descriptiva",
+    "act_descriptiva": "Calcular media, mediana y desviación estándar de un conjunto de datos propio",
+    "t_relacional": "Modelo relacional y normalización",
+    "act_relacional": "Normalizar un esquema hasta tercera forma normal",
+    "t_sql": "Consultas SQL con JOIN",
+    "act_sql": "Escribir 10 consultas con JOIN y GROUP BY",
+    "t_busqueda": "Búsqueda y heurísticas",
+    "act_busqueda": "Implementar búsqueda en anchura y A* en un laberinto",
+    "t_conocimiento": "Representación del conocimiento",
+    "act_conocimiento": "Escribir 10 hechos y 3 reglas y hacerles consultas",
+    "t_recursion": "Recursión y funciones de orden superior",
+    "act_recursion": "Reescribir 5 ciclos como recursión y con LINQ",
+    "t_unificacion": "Unificación y resolución",
+    "act_unificacion": "Unificar a mano 6 pares de términos",
+    "t_preproceso": "Preprocesamiento de datos",
+    "act_preproceso": "Limpiar un conjunto de datos con valores faltantes",
+    "t_asociacion": "Reglas de asociación",
+    "act_asociacion": "Encontrar reglas de asociación en datos de ventas",
+    "t_mvc": "Patrón MVC",
+    "act_mvc": "Crear un CRUD sencillo en ASP.NET MVC",
+    "t_rest": "APIs REST",
+    "act_rest": "Construir y probar 3 endpoints REST",
+    "t_regresion": "Regresión y clasificación",
+    "act_regresion": "Entrenar un modelo y medir su error",
+    "t_validacion": "Validación cruzada",
+    "act_validacion": "Comparar dos modelos con validación cruzada",
+    "t_filtros": "Filtros y convolución",
+    "act_filtros": "Aplicar filtros de convolución a una imagen",
+    "t_imagenes": "Clasificación de imágenes",
+    "act_imagenes": "Clasificar imágenes con una red preentrenada"
   },
   "hechos": [
     {
@@ -300,6 +340,236 @@
       "id": "H055",
       "grupo": "Historial de cada alumno",
       "hecho": "aprobada(sofia, mat_220)"
+    },
+    {
+      "id": "H056",
+      "grupo": "Refuerzo: materias reprobadas",
+      "hecho": "reprobada(luis, mat_205)"
+    },
+    {
+      "id": "H057",
+      "grupo": "Refuerzo: materias reprobadas",
+      "hecho": "calificacion(luis, mat_205, 55)"
+    },
+    {
+      "id": "H058",
+      "grupo": "Refuerzo: materias reprobadas",
+      "hecho": "reprobada(sofia, mat_301)"
+    },
+    {
+      "id": "H059",
+      "grupo": "Refuerzo: materias reprobadas",
+      "hecho": "calificacion(sofia, mat_301, 45)"
+    },
+    {
+      "id": "H060",
+      "grupo": "Refuerzo: materias reprobadas",
+      "hecho": "reprobada(diego, mat_101)"
+    },
+    {
+      "id": "H061",
+      "grupo": "Refuerzo: materias reprobadas",
+      "hecho": "calificacion(diego, mat_101, 62)"
+    },
+    {
+      "id": "H062",
+      "grupo": "Refuerzo: temas por materia",
+      "hecho": "tema(mat_101, t_control)"
+    },
+    {
+      "id": "H063",
+      "grupo": "Refuerzo: temas por materia",
+      "hecho": "tema(mat_101, t_funciones)"
+    },
+    {
+      "id": "H064",
+      "grupo": "Refuerzo: temas por materia",
+      "hecho": "tema(mat_110, t_clases)"
+    },
+    {
+      "id": "H065",
+      "grupo": "Refuerzo: temas por materia",
+      "hecho": "tema(mat_110, t_herencia)"
+    },
+    {
+      "id": "H066",
+      "grupo": "Refuerzo: temas por materia",
+      "hecho": "tema(mat_205, t_probabilidad)"
+    },
+    {
+      "id": "H067",
+      "grupo": "Refuerzo: temas por materia",
+      "hecho": "tema(mat_205, t_descriptiva)"
+    },
+    {
+      "id": "H068",
+      "grupo": "Refuerzo: temas por materia",
+      "hecho": "tema(mat_220, t_relacional)"
+    },
+    {
+      "id": "H069",
+      "grupo": "Refuerzo: temas por materia",
+      "hecho": "tema(mat_220, t_sql)"
+    },
+    {
+      "id": "H070",
+      "grupo": "Refuerzo: temas por materia",
+      "hecho": "tema(mat_301, t_busqueda)"
+    },
+    {
+      "id": "H071",
+      "grupo": "Refuerzo: temas por materia",
+      "hecho": "tema(mat_301, t_conocimiento)"
+    },
+    {
+      "id": "H072",
+      "grupo": "Refuerzo: temas por materia",
+      "hecho": "tema(mat_302, t_recursion)"
+    },
+    {
+      "id": "H073",
+      "grupo": "Refuerzo: temas por materia",
+      "hecho": "tema(mat_302, t_unificacion)"
+    },
+    {
+      "id": "H074",
+      "grupo": "Refuerzo: temas por materia",
+      "hecho": "tema(mat_330, t_preproceso)"
+    },
+    {
+      "id": "H075",
+      "grupo": "Refuerzo: temas por materia",
+      "hecho": "tema(mat_330, t_asociacion)"
+    },
+    {
+      "id": "H076",
+      "grupo": "Refuerzo: temas por materia",
+      "hecho": "tema(mat_340, t_mvc)"
+    },
+    {
+      "id": "H077",
+      "grupo": "Refuerzo: temas por materia",
+      "hecho": "tema(mat_340, t_rest)"
+    },
+    {
+      "id": "H078",
+      "grupo": "Refuerzo: temas por materia",
+      "hecho": "tema(mat_401, t_regresion)"
+    },
+    {
+      "id": "H079",
+      "grupo": "Refuerzo: temas por materia",
+      "hecho": "tema(mat_401, t_validacion)"
+    },
+    {
+      "id": "H080",
+      "grupo": "Refuerzo: temas por materia",
+      "hecho": "tema(mat_402, t_filtros)"
+    },
+    {
+      "id": "H081",
+      "grupo": "Refuerzo: temas por materia",
+      "hecho": "tema(mat_402, t_imagenes)"
+    },
+    {
+      "id": "H082",
+      "grupo": "Refuerzo: actividades por tema",
+      "hecho": "actividad(t_control, act_control)"
+    },
+    {
+      "id": "H083",
+      "grupo": "Refuerzo: actividades por tema",
+      "hecho": "actividad(t_funciones, act_funciones)"
+    },
+    {
+      "id": "H084",
+      "grupo": "Refuerzo: actividades por tema",
+      "hecho": "actividad(t_clases, act_clases)"
+    },
+    {
+      "id": "H085",
+      "grupo": "Refuerzo: actividades por tema",
+      "hecho": "actividad(t_herencia, act_herencia)"
+    },
+    {
+      "id": "H086",
+      "grupo": "Refuerzo: actividades por tema",
+      "hecho": "actividad(t_probabilidad, act_probabilidad)"
+    },
+    {
+      "id": "H087",
+      "grupo": "Refuerzo: actividades por tema",
+      "hecho": "actividad(t_descriptiva, act_descriptiva)"
+    },
+    {
+      "id": "H088",
+      "grupo": "Refuerzo: actividades por tema",
+      "hecho": "actividad(t_relacional, act_relacional)"
+    },
+    {
+      "id": "H089",
+      "grupo": "Refuerzo: actividades por tema",
+      "hecho": "actividad(t_sql, act_sql)"
+    },
+    {
+      "id": "H090",
+      "grupo": "Refuerzo: actividades por tema",
+      "hecho": "actividad(t_busqueda, act_busqueda)"
+    },
+    {
+      "id": "H091",
+      "grupo": "Refuerzo: actividades por tema",
+      "hecho": "actividad(t_conocimiento, act_conocimiento)"
+    },
+    {
+      "id": "H092",
+      "grupo": "Refuerzo: actividades por tema",
+      "hecho": "actividad(t_recursion, act_recursion)"
+    },
+    {
+      "id": "H093",
+      "grupo": "Refuerzo: actividades por tema",
+      "hecho": "actividad(t_unificacion, act_unificacion)"
+    },
+    {
+      "id": "H094",
+      "grupo": "Refuerzo: actividades por tema",
+      "hecho": "actividad(t_preproceso, act_preproceso)"
+    },
+    {
+      "id": "H095",
+      "grupo": "Refuerzo: actividades por tema",
+      "hecho": "actividad(t_asociacion, act_asociacion)"
+    },
+    {
+      "id": "H096",
+      "grupo": "Refuerzo: actividades por tema",
+      "hecho": "actividad(t_mvc, act_mvc)"
+    },
+    {
+      "id": "H097",
+      "grupo": "Refuerzo: actividades por tema",
+      "hecho": "actividad(t_rest, act_rest)"
+    },
+    {
+      "id": "H098",
+      "grupo": "Refuerzo: actividades por tema",
+      "hecho": "actividad(t_regresion, act_regresion)"
+    },
+    {
+      "id": "H099",
+      "grupo": "Refuerzo: actividades por tema",
+      "hecho": "actividad(t_validacion, act_validacion)"
+    },
+    {
+      "id": "H100",
+      "grupo": "Refuerzo: actividades por tema",
+      "hecho": "actividad(t_filtros, act_filtros)"
+    },
+    {
+      "id": "H101",
+      "grupo": "Refuerzo: actividades por tema",
+      "hecho": "actividad(t_imagenes, act_imagenes)"
     }
   ]
 }

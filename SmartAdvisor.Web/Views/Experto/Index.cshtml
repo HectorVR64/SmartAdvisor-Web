@@ -1,0 +1,30 @@
+@model ExpertoIndexVm
+@{ ViewData["Title"] = "Sistema experto"; var recursivas = Model.Base.Reglas.Where(SmartAdvisor.Core.Experto.SistemaExperto.EsRecursiva).ToList(); }
+<section class="hero">
+    <div class="hero-grid">
+        <div>
+            <span class="kicker"><i></i> Sistema experto académico</span>
+            <h1>Un motor que <em>concluye, explica y planea</em>.</h1>
+            <p class="lead">Recursividad en las reglas (<code>requiere/2</code>), control del motor, trayectorias por búsqueda y explicaciones con árboles de inferencia.</p>
+            <div class="hero-meta"><span>@Model.Base.Hechos.Count hechos</span><span>@Model.Base.Reglas.Count reglas</span><span>@recursivas.Count recursivas</span><span>@Model.Origen</span></div>
+        </div>
+        <div class="hero-panel"><h3>Reglas recursivas</h3>
+            @foreach (var r in recursivas) { <div class="clausula rec">@r.ToString()</div> }
+        </div>
+    </div>
+</section>
+<section class="tarjetas">
+    @foreach (var x in Model.Expedientes)
+    {
+        <article class="tarjeta esp">
+            <div class="persona-cab"><span class="avatar">@string.Concat(x.Alumno.Split(' ').Take(2).Select(w => w[0]))</span><div><b>@x.Alumno</b><span class="rol">@x.AlumnoId</span></div></div>
+            <p style="margin:14px 0 6px"><span class="insignia @x.Estado">@Fmt.Estado(x.Estado)</span> @(x.Especialidad ?? "Sin coincidencia")</p>
+            @if (x.Trayectoria is { } t) { <p class="nota">@t.Resumen</p> }
+            <div class="acciones">
+                <a class="boton azul peq" asp-action="Explicacion" asp-route-id="@x.AlumnoId">Explicación</a>
+                <a class="boton sec peq" asp-action="Trayectoria" asp-route-id="@x.AlumnoId">Trayectoria</a>
+                <a class="boton sec peq" asp-action="Busqueda" asp-route-id="@x.AlumnoId">Búsqueda</a>
+            </div>
+        </article>
+    }
+</section>

@@ -35,7 +35,7 @@ public sealed class RepositorioJson
 
     private string Ruta(string nombre) => Path.Combine(_directorio, nombre + ".json");
 
-    private IReadOnlyList<T> Leer<T>(string nombre)
+    public IReadOnlyList<T> Leer<T>(string nombre)
     {
         var ruta = Ruta(nombre);
         if (!File.Exists(ruta)) return Array.Empty<T>();

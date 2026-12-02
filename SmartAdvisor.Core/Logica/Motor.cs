@@ -42,10 +42,22 @@ public sealed class Motor
 {
     private const int ProfundidadMaxima = 200;
     private readonly ILookup<(string, int), Clausula> _indice;
+    private readonly int _limiteInferencias;
     private int _contador; // para crear variables frescas al renombrar una regla
 
-    public Motor(IEnumerable<Clausula> clausulas) =>
+    // ── CONTROL de la inferencia (Parcial 4): se miden los pasos y se corta si se desbocan ──
+    /// <summary>Pasos de resolución: veces que una cláusula unificó con una meta.</summary>
+    public int Inferencias { get; private set; }
+    /// <summary>Intentos de unificación (con o sin éxito).</summary>
+    public int Unificaciones { get; private set; }
+    /// <summary>Profundidad máxima de recursión alcanzada (las reglas recursivas la hacen crecer).</summary>
+    public int ProfundidadAlcanzada { get; private set; }
+
+    public Motor(IEnumerable<Clausula> clausulas, int limiteInferencias = 200_000)
+    {
         _indice = clausulas.ToLookup(c => (c.Cabeza.Functor, c.Cabeza.Aridad));
+        _limiteInferencias = limiteInferencias;
+    }
 
     /// <summary>Todas las soluciones de una consulta (lista de metas separadas por coma).</summary>
     public IEnumerable<Solucion> Resolver(IReadOnlyList<Termino> metas)
@@ -75,6 +87,7 @@ public sealed class Motor
     {
         if (profundidad > ProfundidadMaxima)
             throw new InvalidOperationException("Se superó la profundidad máxima de resolución (posible recursión infinita).");
+        if (profundidad > ProfundidadAlcanzada) ProfundidadAlcanzada = profundidad;
 
         var objetivo = s.Caminar(meta);
         if (objetivo is not Compuesto g)
@@ -100,8 +113,11 @@ public sealed class Motor
         foreach (var original in _indice[(g.Functor, g.Aridad)])
         {
             var c = Renombrar(original);
+            Unificaciones++;
             var s1 = Unificacion.Unificar(g, c.Cabeza, s);
             if (s1 is null) continue;
+            if (++Inferencias > _limiteInferencias)
+                throw new InvalidOperationException($"Se superó el límite de {_limiteInferencias} inferencias (control de la búsqueda).");
 
             if (c.EsHecho)
             {

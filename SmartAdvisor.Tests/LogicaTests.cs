@@ -65,8 +65,8 @@ public class LogicaTests
     public void Carga_hechos_y_reglas_de_los_json()
     {
         var kb = Kb();
-        Assert.Equal(55, kb.Hechos.Count);
-        Assert.Equal(8, kb.Reglas.Count);
+        Assert.Equal(101, kb.Hechos.Count);
+        Assert.Equal(14, kb.Reglas.Count);
         Assert.Contains(kb.Reglas, r => r.Id == "EspecialidadIA");
         Assert.Contains(kb.Reglas, r => r.Id == "EspecialidadDesarrollo");
         Assert.Contains(kb.Reglas, r => r.Id == "EspecialidadDatos");
@@ -174,5 +174,54 @@ public class LogicaTests
                 funcional.MateriasSugeridas.Select(m => "mat_" + m.MateriaId[4..]).OrderBy(x => x),
                 logico.MateriasSugeridas.Select(m => m.Id).OrderBy(x => x));
         }
+    }
+
+    // ---------------------------------------------------------------- refuerzo académico
+
+    [Fact]
+    public void Refuerzo_Luis_reprobo_probabilidad_nivel_moderado_y_bloquea_IA()
+    {
+        var r = Inferencia.Refuerzo(Kb(), "luis");
+        var m = Assert.Single(r.Materias);
+        Assert.Equal("mat_205", m.Id);
+        Assert.Equal(55m, m.Calificacion);
+        Assert.Equal("moderado", m.Nivel);
+        Assert.Equal(2, m.Temas.Count);
+        Assert.Equal(new[] { "mat_301" }, m.Bloquea.Select(b => b.Id).ToArray());
+    }
+
+    [Fact]
+    public void Refuerzo_Sofia_reprobo_IA_nivel_urgente_y_bloquea_dos_materias()
+    {
+        var m = Assert.Single(Inferencia.Refuerzo(Kb(), "sofia").Materias);
+        Assert.Equal("mat_301", m.Id);
+        Assert.Equal("urgente", m.Nivel);
+        Assert.Equal(new[] { "mat_401", "mat_402" }, m.Bloquea.Select(b => b.Id).ToArray());
+        Assert.Contains("negación por fallo", m.Prueba);
+    }
+
+    [Fact]
+    public void Refuerzo_Diego_reprobo_programacion_nivel_leve_con_actividades()
+    {
+        var m = Assert.Single(Inferencia.Refuerzo(Kb(), "diego").Materias);
+        Assert.Equal("mat_101", m.Id);
+        Assert.Equal("leve", m.Nivel);
+        Assert.All(m.Temas, t => Assert.NotEmpty(t.Actividades));
+        Assert.Equal(new[] { "mat_110" }, m.Bloquea.Select(b => b.Id).ToArray());
+    }
+
+    [Fact]
+    public void Refuerzo_Ana_no_reprobo_nada()
+    {
+        Assert.Empty(Inferencia.Refuerzo(Kb(), "ana").Materias);
+    }
+
+    [Fact]
+    public void Refuerzo_desaparece_si_la_materia_ya_esta_aprobada()
+    {
+        var kb = Kb();
+        var extra = Parser.Clausula("aprobada(luis, mat_205)", "HX");
+        var kb2 = kb with { Hechos = kb.Hechos.Append(extra).ToList() };
+        Assert.Empty(Inferencia.Refuerzo(kb2, "luis").Materias);
     }
 }

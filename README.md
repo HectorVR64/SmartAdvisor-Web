@@ -46,3 +46,33 @@ Además del análisis funcional, el sistema razona con **hechos y reglas** (clá
   - `GET /api/inferencia/{alumno}`: ¿qué especialidad se recomienda? ¿qué materias debería cursar?
   - `GET /api/logica/consulta?q=recomienda(ana,E)`: consulta libre.
   - `GET /api/logica/base`: hechos y reglas cargados.
+
+## Refuerzo académico (paradigma lógico)
+
+Si un alumno reprobó una materia, el motor demuestra qué temas repasar, con qué actividades, qué nivel de urgencia tiene
+(urgente < 50, moderado 50-59, leve 60-69) y qué materias futuras quedan bloqueadas.
+
+    GET /api/refuerzo/{alumno}      (ana, luis, sofia, diego o ALU-00X)
+
+Ejemplos incluidos en `hechos.json`: Luis reprobó Probabilidad y Estadística (55, moderado), Sofía reprobó Inteligencia Artificial (45, urgente)
+y Diego reprobó Programación Estructurada (62, leve). Reglas nuevas en `reglas_logicas.json`: NecesitaRefuerzo, RefuerzoUrgente,
+RefuerzoModerado, RefuerzoLeve, TemaARepasar y MateriaBloqueada.
+
+---
+
+## Parcial 4 · Sistema experto académico
+
+**Qué se agregó**
+- `Core/Experto/`: sincronización de hechos desde los datos, explicación (árboles de inferencia y «por qué no»), trayectorias (BFS, DFS recursivo y A\*), expediente del sistema experto y automatización (nuevo alumno → trayectoria → plan).
+- Regla recursiva `requiere/2` (cierre transitivo de prerrequisitos) y control del motor: contadores de inferencias/unificaciones, profundidad y límite de inferencias.
+- Functions: `ExpertoExpediente`, `TrayectoriaFunction`, `PlanAcademicoFunction`, `AutomatizacionNuevoAlumno`.
+- Web: secciones *Explicación*, *Trayectoria*, *Búsqueda*, *Consola lógica* y *Automatización*; rediseño oscuro de cristal con animaciones tipo resorte.
+- `logicapp/workflow.json` + `desplegar-logicapp.ps1`: Logic App (Consumption) con disparador HTTP → TrayectoriaFunction → PlanAcademicoFunction → Response.
+
+**Despliegue**
+1. `.\desplegar-azure.ps1` (Function + sitio, como en el Parcial 3).
+2. `.\desplegar-logicapp.ps1` (publica las funciones nuevas, crea la Logic App y conecta el sitio con `LogicApp__Url`).
+
+Si `LogicApp:Url` está vacío (o la Logic App no responde) el sitio ejecuta el mismo flujo en local; el origen se muestra en pantalla.
+
+**Verificación sin NuGet:** `dotnet run --project SmartAdvisor.Verificacion` (44 comprobaciones). Pruebas xUnit: `dotnet test`.

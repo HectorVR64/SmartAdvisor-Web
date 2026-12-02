@@ -1,0 +1,28 @@
+@model SmartAdvisor.Core.Experto.EjecucionAutomatizacion
+@{ ViewData["Title"] = "Ejecución"; }
+<div class="encabezado">
+    <div><h1>Ejecución @Model.Id</h1><p class="sub">@Model.Alumno · disparada por @Model.Disparador · @Model.Inicio</p></div>
+    <span class="sello-origen @(Model.Origen.Contains("local", StringComparison.OrdinalIgnoreCase) ? "local" : "")">@Model.Origen</span>
+</div>
+<section class="tarjeta">
+    <h2>Pasos del flujo <em>@Model.Estado</em></h2>
+    <div class="pipeline">
+        @foreach (var p in Model.Pasos)
+        {
+            <div class="paso @(p.Estado == "ok" ? "" : "error")" style="--i:@p.Orden">
+                <span class="bola">@if (p.Estado == "ok") { <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg> } else { <text>!</text> }</span>
+                <div><b>@p.Nombre @if (p.Ms >= 0) { <span class="ms">@p.Ms ms</span> }</b><small>@p.Detalle</small></div>
+                <span class="srv">@p.Servicio</span>
+            </div>
+        }
+    </div>
+</section>
+@if (Model.Plan is { } plan)
+{
+    <section class="tarjeta revelar">
+        <h2>Plan académico generado <em>@plan.Estado</em></h2>
+        <div class="plan-doc">@plan.Texto()</div>
+        <p style="margin-top:14px"><a class="boton sec" asp-controller="Experto" asp-action="Trayectoria" asp-route-id="@Model.AlumnoId">Ver trayectoria</a>
+        <a class="boton sec" asp-controller="Experto" asp-action="Explicacion" asp-route-id="@Model.AlumnoId">Ver explicación</a></p>
+    </section>
+}

@@ -10,11 +10,13 @@ public class AlumnosController : Controller
 {
     private readonly RepositorioJson _repo;
     private readonly AnalizadorAcademico _analizador;
+    private readonly AutomatizacionServicio _automatizacion;
 
-    public AlumnosController(RepositorioJson repo, AnalizadorAcademico analizador)
+    public AlumnosController(RepositorioJson repo, AnalizadorAcademico analizador, AutomatizacionServicio automatizacion)
     {
         _repo = repo;
         _analizador = analizador;
+        _automatizacion = automatizacion;
     }
 
     // GET /Alumnos?texto=ana&interes=IA&estatus=activo
@@ -46,7 +48,7 @@ public class AlumnosController : Controller
     public IActionResult Crear() => View("Form", new AlumnoForm());
 
     [HttpPost, ValidateAntiForgeryToken]
-    public IActionResult Crear(AlumnoForm f)
+    public async Task<IActionResult> Crear(AlumnoForm f, CancellationToken ct)
     {
         var datos = _repo.Cargar();
         var nuevo = Convertir(f.ConId(Gestion.SiguienteId("ALU", datos.Alumnos.Select(a => a.Id))));
@@ -54,8 +56,11 @@ public class AlumnosController : Controller
         if (errores.Count > 0) return ConErrores("Form", f, errores);
 
         _repo.Guardar("alumnos", Gestion.Agregar(datos.Alumnos, nuevo));
-        TempData["Mensaje"] = $"Alumno {nuevo.Nombre} registrado.";
-        return RedirectToAction(nameof(Index));
+
+        // Automatización (Parcial 4): nuevo alumno → recalcular trayectoria → generar plan académico.
+        var ejecucion = await _automatizacion.EjecutarAsync(nuevo.Id, ct);
+        TempData["Mensaje"] = $"Alumno {nuevo.Nombre} registrado. La automatización generó su plan académico.";
+        return RedirectToAction("Detalle", "Automatizacion", new { id = ejecucion.Id });
     }
 
     public IActionResult Editar(string id)

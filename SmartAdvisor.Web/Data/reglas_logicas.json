@@ -1,0 +1,100 @@
+{
+  "descripcion": "Base de REGLAS (cláusulas de Horn): cabeza :- cuerpo. Mayúscula = variable. Operadores: >= <= > < = != y not(Meta).",
+  "reglas": [
+    {
+      "id": "EspecialidadIA",
+      "descripcion": "Se recomienda IA si el promedio es de 85 o más y el alumno tiene interés en IA.",
+      "regla": "recomienda(A, esp_ia) :- alumno(A), promedio(A, P), P >= 85, interes(A, ia)"
+    },
+    {
+      "id": "EspecialidadDesarrollo",
+      "descripcion": "Se recomienda Desarrollo de Software con promedio de 75 o más e interés en Desarrollo.",
+      "regla": "recomienda(A, esp_des) :- alumno(A), promedio(A, P), P >= 75, interes(A, desarrollo)"
+    },
+    {
+      "id": "EspecialidadDatos",
+      "descripcion": "Se recomienda Ciencia de Datos con promedio de 80 o más e interés en Datos.",
+      "regla": "recomienda(A, esp_dat) :- alumno(A), promedio(A, P), P >= 80, interes(A, datos)"
+    },
+    {
+      "id": "Condicionada",
+      "descripcion": "Una especialidad queda condicionada si coincide con un interés del alumno pero ninguna regla la recomienda todavía.",
+      "regla": "condicionada(A, E) :- alumno(A), area_clave(E, Ar), interes(A, Ar), not(recomienda(A, E))"
+    },
+    {
+      "id": "FaltaPrerrequisito",
+      "descripcion": "A le falta un prerrequisito de M si existe un prerrequisito P de M que A no ha aprobado.",
+      "regla": "falta_prerrequisito(A, M) :- prerrequisito(M, P), not(aprobada(A, P))"
+    },
+    {
+      "id": "ObjetivoRecomendada",
+      "descripcion": "La especialidad objetivo del alumno es una que se le recomienda.",
+      "regla": "objetivo(A, E) :- recomienda(A, E)"
+    },
+    {
+      "id": "ObjetivoCondicionada",
+      "descripcion": "Si no se le recomienda ninguna, la especialidad objetivo es una condicionada (por la que muestra interés).",
+      "regla": "objetivo(A, E) :- condicionada(A, E)"
+    },
+    {
+      "id": "MateriaSugerida",
+      "descripcion": "Se sugiere la materia M si pertenece a una especialidad objetivo, no está aprobada ni en curso y no falta ningún prerrequisito.",
+      "regla": "sugerida(A, M) :- objetivo(A, E), materia_de(E, M), not(aprobada(A, M)), not(cursando(A, M)), not(falta_prerrequisito(A, M))"
+    },
+    {
+      "id": "NecesitaRefuerzo",
+      "descripcion": "Un alumno necesita refuerzo en una materia que reprobó y que todavía no ha aprobado.",
+      "regla": "necesita_refuerzo(A, M) :- reprobada(A, M), not(aprobada(A, M))"
+    },
+    {
+      "id": "RefuerzoUrgente",
+      "descripcion": "Refuerzo urgente si la calificación fue menor a 50.",
+      "regla": "nivel_refuerzo(A, M, urgente) :- necesita_refuerzo(A, M), calificacion(A, M, C), C < 50"
+    },
+    {
+      "id": "RefuerzoModerado",
+      "descripcion": "Refuerzo moderado si la calificación fue de 50 a 59.",
+      "regla": "nivel_refuerzo(A, M, moderado) :- necesita_refuerzo(A, M), calificacion(A, M, C), C >= 50, C < 60"
+    },
+    {
+      "id": "RefuerzoLeve",
+      "descripcion": "Refuerzo leve si la calificación fue de 60 a 69.",
+      "regla": "nivel_refuerzo(A, M, leve) :- necesita_refuerzo(A, M), calificacion(A, M, C), C >= 60, C < 70"
+    },
+    {
+      "id": "TemaARepasar",
+      "descripcion": "Para cada materia que necesita refuerzo se sugiere repasar sus temas con la actividad de cada tema.",
+      "regla": "refuerzo(A, M, T, Ac) :- necesita_refuerzo(A, M), tema(M, T), actividad(T, Ac)"
+    },
+    {
+      "id": "MateriaBloqueada",
+      "descripcion": "Una materia queda bloqueada si su prerrequisito necesita refuerzo y el alumno aún no la aprueba.",
+      "regla": "bloquea(A, M2, M) :- necesita_refuerzo(A, M), prerrequisito(M2, M), not(aprobada(A, M2))"
+    },
+    {
+      "id": "RequiereDirecta",
+      "descripcion": "M requiere P si P es un prerrequisito directo de M (caso base de la recursión).",
+      "regla": "requiere(M, P) :- prerrequisito(M, P)"
+    },
+    {
+      "id": "RequiereRecursiva",
+      "descripcion": "Regla RECURSIVA: M requiere P si M tiene un prerrequisito X y X, a su vez, requiere P. Recorre toda la cadena de prerrequisitos.",
+      "regla": "requiere(M, P) :- prerrequisito(M, X), requiere(X, P)"
+    },
+    {
+      "id": "FaltaPrerrequisitoDe",
+      "descripcion": "A no ha aprobado P, que es prerrequisito directo de M.",
+      "regla": "falta(A, M, P) :- prerrequisito(M, P), not(aprobada(A, P))"
+    },
+    {
+      "id": "NecesariaDeLaEspecialidad",
+      "descripcion": "Una materia de la especialidad E que el alumno no ha aprobado ni cursa es necesaria para completarla.",
+      "regla": "necesaria(A, E, M) :- materia_de(E, M), not(aprobada(A, M)), not(cursando(A, M))"
+    },
+    {
+      "id": "NecesariaComoPrerrequisito",
+      "descripcion": "Un prerrequisito (directo o indirecto) de una materia de E que el alumno no ha aprobado ni cursa también es necesario.",
+      "regla": "necesaria(A, E, P) :- materia_de(E, M), requiere(M, P), not(aprobada(A, P)), not(cursando(A, P))"
+    }
+  ]
+}

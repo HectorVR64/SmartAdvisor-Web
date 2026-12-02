@@ -91,3 +91,19 @@ public sealed record PortalDocenteVm(
     int Reprobados,
     int EnCurso,
     IReadOnlyList<Alumno> Inscribibles);
+
+// ---------------------------------------------------------------- sistema experto (Parcial 4)
+
+public sealed record ExpertoIndexVm(
+    IReadOnlyList<SmartAdvisor.Core.Experto.ExpedienteExperto> Expedientes, string Origen, SmartAdvisor.Core.Logica.BaseConocimiento Base);
+
+public sealed record ExpertoVm(
+    SmartAdvisor.Core.Experto.ExpedienteExperto Expediente, IReadOnlyList<Alumno> Alumnos,
+    IReadOnlyList<Especialidad> Especialidades, int K, string? EspSeleccionada, string Origen, string? Aviso);
+
+public sealed record ConsolaVm(
+    SmartAdvisor.Core.Logica.BaseConocimiento Base, string? Consulta,
+    SmartAdvisor.Core.Logica.RespuestaConsulta? Respuesta, string? Error);
+
+public sealed record AutomatizacionVm(
+    IReadOnlyList<SmartAdvisor.Core.Experto.EjecucionAutomatizacion> Historial, IReadOnlyList<Alumno> Alumnos, bool HayLogicApp);

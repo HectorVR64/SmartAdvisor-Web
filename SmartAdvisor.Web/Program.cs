@@ -39,6 +39,16 @@ builder.Services.AddHttpClient<AnalizadorAcademico>(cliente =>
     }
 });
 
+// ---- Sistema experto y automatización (Parcial 4) ------------------------------------------
+//  - Experto: usa la Function (POST /api/experto/{alumno}) si hay StudentAnalyzer:BaseUrl; si no, razona en el sitio.
+//  - Automatización: usa la Logic App (LogicApp:Url) si está configurada; si no, ejecuta el mismo flujo en el sitio.
+builder.Services.AddHttpClient<ExpertoServicio>(cliente =>
+{
+    cliente.Timeout = TimeSpan.FromSeconds(20);
+    if (!string.IsNullOrWhiteSpace(urlFuncion)) cliente.BaseAddress = new Uri(urlFuncion.TrimEnd('/') + "/");
+});
+builder.Services.AddHttpClient<AutomatizacionServicio>(cliente => cliente.Timeout = TimeSpan.FromSeconds(60));
+
 var app = builder.Build();
 
 // Cultura fija: el punto decimal es siempre "." (evita errores al guardar promedios como 82.5).

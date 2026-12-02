@@ -1,0 +1,575 @@
+{
+  "descripcion": "Base de HECHOS del perfil académico (paradigma lógico). Cada hecho es una cláusula de Horn sin cuerpo: predicado(argumentos). Átomos en minúscula.",
+  "ids": {
+    "ALU-001": "ana",
+    "ALU-002": "luis",
+    "ALU-003": "sofia",
+    "ALU-004": "diego"
+  },
+  "nombres": {
+    "ana": "Ana Torres Ramírez",
+    "luis": "Luis Mendoza Cruz",
+    "sofia": "Sofía Ramírez León",
+    "diego": "Diego Herrera Soto",
+    "mat_101": "Programación Estructurada",
+    "mat_110": "Programación Orientada a Objetos",
+    "mat_205": "Probabilidad y Estadística",
+    "mat_220": "Bases de Datos",
+    "mat_301": "Inteligencia Artificial",
+    "mat_302": "Programación Lógica y Funcional",
+    "mat_330": "Minería de Datos",
+    "mat_340": "Desarrollo Web con .NET",
+    "mat_401": "Aprendizaje Automático",
+    "mat_402": "Visión Computacional",
+    "esp_ia": "Inteligencia Artificial",
+    "esp_des": "Desarrollo de Software",
+    "esp_dat": "Ciencia de Datos",
+    "t_control": "Variables y estructuras de control",
+    "act_control": "Resolver 10 ejercicios de ciclos y condicionales",
+    "t_funciones": "Funciones y arreglos",
+    "act_funciones": "Programar un menú con funciones y arreglos",
+    "t_clases": "Clases y objetos",
+    "act_clases": "Modelar 3 clases con atributos y métodos",
+    "t_herencia": "Herencia y polimorfismo",
+    "act_herencia": "Implementar una jerarquía con herencia e interfaces",
+    "t_probabilidad": "Probabilidad básica y eventos",
+    "act_probabilidad": "Resolver 10 problemas de probabilidad con diagrama de árbol",
+    "t_descriptiva": "Estadística descriptiva",
+    "act_descriptiva": "Calcular media, mediana y desviación estándar de un conjunto de datos propio",
+    "t_relacional": "Modelo relacional y normalización",
+    "act_relacional": "Normalizar un esquema hasta tercera forma normal",
+    "t_sql": "Consultas SQL con JOIN",
+    "act_sql": "Escribir 10 consultas con JOIN y GROUP BY",
+    "t_busqueda": "Búsqueda y heurísticas",
+    "act_busqueda": "Implementar búsqueda en anchura y A* en un laberinto",
+    "t_conocimiento": "Representación del conocimiento",
+    "act_conocimiento": "Escribir 10 hechos y 3 reglas y hacerles consultas",
+    "t_recursion": "Recursión y funciones de orden superior",
+    "act_recursion": "Reescribir 5 ciclos como recursión y con LINQ",
+    "t_unificacion": "Unificación y resolución",
+    "act_unificacion": "Unificar a mano 6 pares de términos",
+    "t_preproceso": "Preprocesamiento de datos",
+    "act_preproceso": "Limpiar un conjunto de datos con valores faltantes",
+    "t_asociacion": "Reglas de asociación",
+    "act_asociacion": "Encontrar reglas de asociación en datos de ventas",
+    "t_mvc": "Patrón MVC",
+    "act_mvc": "Crear un CRUD sencillo en ASP.NET MVC",
+    "t_rest": "APIs REST",
+    "act_rest": "Construir y probar 3 endpoints REST",
+    "t_regresion": "Regresión y clasificación",
+    "act_regresion": "Entrenar un modelo y medir su error",
+    "t_validacion": "Validación cruzada",
+    "act_validacion": "Comparar dos modelos con validación cruzada",
+    "t_filtros": "Filtros y convolución",
+    "act_filtros": "Aplicar filtros de convolución a una imagen",
+    "t_imagenes": "Clasificación de imágenes",
+    "act_imagenes": "Clasificar imágenes con una red preentrenada"
+  },
+  "hechos": [
+    {
+      "id": "H001",
+      "grupo": "Perfil académico de los alumnos",
+      "hecho": "alumno(ana)"
+    },
+    {
+      "id": "H002",
+      "grupo": "Perfil académico de los alumnos",
+      "hecho": "alumno(luis)"
+    },
+    {
+      "id": "H003",
+      "grupo": "Perfil académico de los alumnos",
+      "hecho": "alumno(sofia)"
+    },
+    {
+      "id": "H004",
+      "grupo": "Perfil académico de los alumnos",
+      "hecho": "alumno(diego)"
+    },
+    {
+      "id": "H005",
+      "grupo": "Perfil académico de los alumnos",
+      "hecho": "promedio(ana, 95)"
+    },
+    {
+      "id": "H006",
+      "grupo": "Perfil académico de los alumnos",
+      "hecho": "promedio(luis, 82.5)"
+    },
+    {
+      "id": "H007",
+      "grupo": "Perfil académico de los alumnos",
+      "hecho": "promedio(sofia, 78)"
+    },
+    {
+      "id": "H008",
+      "grupo": "Perfil académico de los alumnos",
+      "hecho": "promedio(diego, 70.5)"
+    },
+    {
+      "id": "H009",
+      "grupo": "Perfil académico de los alumnos",
+      "hecho": "interes(ana, ia)"
+    },
+    {
+      "id": "H010",
+      "grupo": "Perfil académico de los alumnos",
+      "hecho": "interes(luis, desarrollo)"
+    },
+    {
+      "id": "H011",
+      "grupo": "Perfil académico de los alumnos",
+      "hecho": "interes(luis, datos)"
+    },
+    {
+      "id": "H012",
+      "grupo": "Perfil académico de los alumnos",
+      "hecho": "interes(sofia, datos)"
+    },
+    {
+      "id": "H013",
+      "grupo": "Perfil académico de los alumnos",
+      "hecho": "interes(diego, redes)"
+    },
+    {
+      "id": "H014",
+      "grupo": "Perfil académico de los alumnos",
+      "hecho": "interes(diego, seguridad)"
+    },
+    {
+      "id": "H015",
+      "grupo": "Plan de estudios",
+      "hecho": "area_materia(mat_101, desarrollo)"
+    },
+    {
+      "id": "H016",
+      "grupo": "Plan de estudios",
+      "hecho": "area_materia(mat_110, desarrollo)"
+    },
+    {
+      "id": "H017",
+      "grupo": "Plan de estudios",
+      "hecho": "area_materia(mat_205, datos)"
+    },
+    {
+      "id": "H018",
+      "grupo": "Plan de estudios",
+      "hecho": "area_materia(mat_220, datos)"
+    },
+    {
+      "id": "H019",
+      "grupo": "Plan de estudios",
+      "hecho": "area_materia(mat_301, ia)"
+    },
+    {
+      "id": "H020",
+      "grupo": "Plan de estudios",
+      "hecho": "area_materia(mat_302, ia)"
+    },
+    {
+      "id": "H021",
+      "grupo": "Plan de estudios",
+      "hecho": "area_materia(mat_330, datos)"
+    },
+    {
+      "id": "H022",
+      "grupo": "Plan de estudios",
+      "hecho": "area_materia(mat_340, desarrollo)"
+    },
+    {
+      "id": "H023",
+      "grupo": "Plan de estudios",
+      "hecho": "area_materia(mat_401, ia)"
+    },
+    {
+      "id": "H024",
+      "grupo": "Plan de estudios",
+      "hecho": "area_materia(mat_402, ia)"
+    },
+    {
+      "id": "H025",
+      "grupo": "Plan de estudios",
+      "hecho": "prerrequisito(mat_110, mat_101)"
+    },
+    {
+      "id": "H026",
+      "grupo": "Plan de estudios",
+      "hecho": "prerrequisito(mat_220, mat_110)"
+    },
+    {
+      "id": "H027",
+      "grupo": "Plan de estudios",
+      "hecho": "prerrequisito(mat_301, mat_205)"
+    },
+    {
+      "id": "H028",
+      "grupo": "Plan de estudios",
+      "hecho": "prerrequisito(mat_302, mat_110)"
+    },
+    {
+      "id": "H029",
+      "grupo": "Plan de estudios",
+      "hecho": "prerrequisito(mat_330, mat_220)"
+    },
+    {
+      "id": "H030",
+      "grupo": "Plan de estudios",
+      "hecho": "prerrequisito(mat_340, mat_110)"
+    },
+    {
+      "id": "H031",
+      "grupo": "Plan de estudios",
+      "hecho": "prerrequisito(mat_401, mat_301)"
+    },
+    {
+      "id": "H032",
+      "grupo": "Plan de estudios",
+      "hecho": "prerrequisito(mat_402, mat_301)"
+    },
+    {
+      "id": "H033",
+      "grupo": "Especialidades",
+      "hecho": "area_clave(esp_ia, ia)"
+    },
+    {
+      "id": "H034",
+      "grupo": "Especialidades",
+      "hecho": "area_clave(esp_des, desarrollo)"
+    },
+    {
+      "id": "H035",
+      "grupo": "Especialidades",
+      "hecho": "area_clave(esp_dat, datos)"
+    },
+    {
+      "id": "H036",
+      "grupo": "Especialidades",
+      "hecho": "materia_de(esp_ia, mat_301)"
+    },
+    {
+      "id": "H037",
+      "grupo": "Especialidades",
+      "hecho": "materia_de(esp_ia, mat_302)"
+    },
+    {
+      "id": "H038",
+      "grupo": "Especialidades",
+      "hecho": "materia_de(esp_ia, mat_401)"
+    },
+    {
+      "id": "H039",
+      "grupo": "Especialidades",
+      "hecho": "materia_de(esp_ia, mat_402)"
+    },
+    {
+      "id": "H040",
+      "grupo": "Especialidades",
+      "hecho": "materia_de(esp_des, mat_101)"
+    },
+    {
+      "id": "H041",
+      "grupo": "Especialidades",
+      "hecho": "materia_de(esp_des, mat_110)"
+    },
+    {
+      "id": "H042",
+      "grupo": "Especialidades",
+      "hecho": "materia_de(esp_des, mat_340)"
+    },
+    {
+      "id": "H043",
+      "grupo": "Especialidades",
+      "hecho": "materia_de(esp_dat, mat_205)"
+    },
+    {
+      "id": "H044",
+      "grupo": "Especialidades",
+      "hecho": "materia_de(esp_dat, mat_220)"
+    },
+    {
+      "id": "H045",
+      "grupo": "Especialidades",
+      "hecho": "materia_de(esp_dat, mat_330)"
+    },
+    {
+      "id": "H046",
+      "grupo": "Historial de cada alumno",
+      "hecho": "aprobada(ana, mat_101)"
+    },
+    {
+      "id": "H047",
+      "grupo": "Historial de cada alumno",
+      "hecho": "aprobada(ana, mat_110)"
+    },
+    {
+      "id": "H048",
+      "grupo": "Historial de cada alumno",
+      "hecho": "aprobada(ana, mat_205)"
+    },
+    {
+      "id": "H049",
+      "grupo": "Historial de cada alumno",
+      "hecho": "aprobada(ana, mat_301)"
+    },
+    {
+      "id": "H050",
+      "grupo": "Historial de cada alumno",
+      "hecho": "aprobada(ana, mat_302)"
+    },
+    {
+      "id": "H051",
+      "grupo": "Historial de cada alumno",
+      "hecho": "aprobada(luis, mat_101)"
+    },
+    {
+      "id": "H052",
+      "grupo": "Historial de cada alumno",
+      "hecho": "aprobada(luis, mat_110)"
+    },
+    {
+      "id": "H053",
+      "grupo": "Historial de cada alumno",
+      "hecho": "cursando(luis, mat_340)"
+    },
+    {
+      "id": "H054",
+      "grupo": "Historial de cada alumno",
+      "hecho": "aprobada(sofia, mat_205)"
+    },
+    {
+      "id": "H055",
+      "grupo": "Historial de cada alumno",
+      "hecho": "aprobada(sofia, mat_220)"
+    },
+    {
+      "id": "H056",
+      "grupo": "Refuerzo: materias reprobadas",
+      "hecho": "reprobada(luis, mat_205)"
+    },
+    {
+      "id": "H057",
+      "grupo": "Refuerzo: materias reprobadas",
+      "hecho": "calificacion(luis, mat_205, 55)"
+    },
+    {
+      "id": "H058",
+      "grupo": "Refuerzo: materias reprobadas",
+      "hecho": "reprobada(sofia, mat_301)"
+    },
+    {
+      "id": "H059",
+      "grupo": "Refuerzo: materias reprobadas",
+      "hecho": "calificacion(sofia, mat_301, 45)"
+    },
+    {
+      "id": "H060",
+      "grupo": "Refuerzo: materias reprobadas",
+      "hecho": "reprobada(diego, mat_101)"
+    },
+    {
+      "id": "H061",
+      "grupo": "Refuerzo: materias reprobadas",
+      "hecho": "calificacion(diego, mat_101, 62)"
+    },
+    {
+      "id": "H062",
+      "grupo": "Refuerzo: temas por materia",
+      "hecho": "tema(mat_101, t_control)"
+    },
+    {
+      "id": "H063",
+      "grupo": "Refuerzo: temas por materia",
+      "hecho": "tema(mat_101, t_funciones)"
+    },
+    {
+      "id": "H064",
+      "grupo": "Refuerzo: temas por materia",
+      "hecho": "tema(mat_110, t_clases)"
+    },
+    {
+      "id": "H065",
+      "grupo": "Refuerzo: temas por materia",
+      "hecho": "tema(mat_110, t_herencia)"
+    },
+    {
+      "id": "H066",
+      "grupo": "Refuerzo: temas por materia",
+      "hecho": "tema(mat_205, t_probabilidad)"
+    },
+    {
+      "id": "H067",
+      "grupo": "Refuerzo: temas por materia",
+      "hecho": "tema(mat_205, t_descriptiva)"
+    },
+    {
+      "id": "H068",
+      "grupo": "Refuerzo: temas por materia",
+      "hecho": "tema(mat_220, t_relacional)"
+    },
+    {
+      "id": "H069",
+      "grupo": "Refuerzo: temas por materia",
+      "hecho": "tema(mat_220, t_sql)"
+    },
+    {
+      "id": "H070",
+      "grupo": "Refuerzo: temas por materia",
+      "hecho": "tema(mat_301, t_busqueda)"
+    },
+    {
+      "id": "H071",
+      "grupo": "Refuerzo: temas por materia",
+      "hecho": "tema(mat_301, t_conocimiento)"
+    },
+    {
+      "id": "H072",
+      "grupo": "Refuerzo: temas por materia",
+      "hecho": "tema(mat_302, t_recursion)"
+    },
+    {
+      "id": "H073",
+      "grupo": "Refuerzo: temas por materia",
+      "hecho": "tema(mat_302, t_unificacion)"
+    },
+    {
+      "id": "H074",
+      "grupo": "Refuerzo: temas por materia",
+      "hecho": "tema(mat_330, t_preproceso)"
+    },
+    {
+      "id": "H075",
+      "grupo": "Refuerzo: temas por materia",
+      "hecho": "tema(mat_330, t_asociacion)"
+    },
+    {
+      "id": "H076",
+      "grupo": "Refuerzo: temas por materia",
+      "hecho": "tema(mat_340, t_mvc)"
+    },
+    {
+      "id": "H077",
+      "grupo": "Refuerzo: temas por materia",
+      "hecho": "tema(mat_340, t_rest)"
+    },
+    {
+      "id": "H078",
+      "grupo": "Refuerzo: temas por materia",
+      "hecho": "tema(mat_401, t_regresion)"
+    },
+    {
+      "id": "H079",
+      "grupo": "Refuerzo: temas por materia",
+      "hecho": "tema(mat_401, t_validacion)"
+    },
+    {
+      "id": "H080",
+      "grupo": "Refuerzo: temas por materia",
+      "hecho": "tema(mat_402, t_filtros)"
+    },
+    {
+      "id": "H081",
+      "grupo": "Refuerzo: temas por materia",
+      "hecho": "tema(mat_402, t_imagenes)"
+    },
+    {
+      "id": "H082",
+      "grupo": "Refuerzo: actividades por tema",
+      "hecho": "actividad(t_control, act_control)"
+    },
+    {
+      "id": "H083",
+      "grupo": "Refuerzo: actividades por tema",
+      "hecho": "actividad(t_funciones, act_funciones)"
+    },
+    {
+      "id": "H084",
+      "grupo": "Refuerzo: actividades por tema",
+      "hecho": "actividad(t_clases, act_clases)"
+    },
+    {
+      "id": "H085",
+      "grupo": "Refuerzo: actividades por tema",
+      "hecho": "actividad(t_herencia, act_herencia)"
+    },
+    {
+      "id": "H086",
+      "grupo": "Refuerzo: actividades por tema",
+      "hecho": "actividad(t_probabilidad, act_probabilidad)"
+    },
+    {
+      "id": "H087",
+      "grupo": "Refuerzo: actividades por tema",
+      "hecho": "actividad(t_descriptiva, act_descriptiva)"
+    },
+    {
+      "id": "H088",
+      "grupo": "Refuerzo: actividades por tema",
+      "hecho": "actividad(t_relacional, act_relacional)"
+    },
+    {
+      "id": "H089",
+      "grupo": "Refuerzo: actividades por tema",
+      "hecho": "actividad(t_sql, act_sql)"
+    },
+    {
+      "id": "H090",
+      "grupo": "Refuerzo: actividades por tema",
+      "hecho": "actividad(t_busqueda, act_busqueda)"
+    },
+    {
+      "id": "H091",
+      "grupo": "Refuerzo: actividades por tema",
+      "hecho": "actividad(t_conocimiento, act_conocimiento)"
+    },
+    {
+      "id": "H092",
+      "grupo": "Refuerzo: actividades por tema",
+      "hecho": "actividad(t_recursion, act_recursion)"
+    },
+    {
+      "id": "H093",
+      "grupo": "Refuerzo: actividades por tema",
+      "hecho": "actividad(t_unificacion, act_unificacion)"
+    },
+    {
+      "id": "H094",
+      "grupo": "Refuerzo: actividades por tema",
+      "hecho": "actividad(t_preproceso, act_preproceso)"
+    },
+    {
+      "id": "H095",
+      "grupo": "Refuerzo: actividades por tema",
+      "hecho": "actividad(t_asociacion, act_asociacion)"
+    },
+    {
+      "id": "H096",
+      "grupo": "Refuerzo: actividades por tema",
+      "hecho": "actividad(t_mvc, act_mvc)"
+    },
+    {
+      "id": "H097",
+      "grupo": "Refuerzo: actividades por tema",
+      "hecho": "actividad(t_rest, act_rest)"
+    },
+    {
+      "id": "H098",
+      "grupo": "Refuerzo: actividades por tema",
+      "hecho": "actividad(t_regresion, act_regresion)"
+    },
+    {
+      "id": "H099",
+      "grupo": "Refuerzo: actividades por tema",
+      "hecho": "actividad(t_validacion, act_validacion)"
+    },
+    {
+      "id": "H100",
+      "grupo": "Refuerzo: actividades por tema",
+      "hecho": "actividad(t_filtros, act_filtros)"
+    },
+    {
+      "id": "H101",
+      "grupo": "Refuerzo: actividades por tema",
+      "hecho": "actividad(t_imagenes, act_imagenes)"
+    }
+  ]
+}

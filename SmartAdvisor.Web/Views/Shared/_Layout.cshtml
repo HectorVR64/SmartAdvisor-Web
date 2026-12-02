@@ -5,57 +5,81 @@
     string Activo(string c, string? a = null) =>
         string.Equals(controlador, c, StringComparison.OrdinalIgnoreCase)
         && (a is null || string.Equals(accion, a, StringComparison.OrdinalIgnoreCase)) ? "activo" : "";
+    var q = Context.Request.Query["q"].ToString();
 }
 <!DOCTYPE html>
 <html lang="es">
 <head>
     <meta charset="utf-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1" />
-    <meta name="color-scheme" content="light" />
+    <meta name="color-scheme" content="dark" />
+    <meta name="theme-color" content="#06080e" />
     <title>@ViewData["Title"] - Smart Academic Advisor</title>
     <link rel="stylesheet" href="~/css/site.css" asp-append-version="true" />
 </head>
 <body>
+    <div class="fondo" aria-hidden="true"><i class="orbe o1"></i><i class="orbe o2"></i><i class="orbe o3"></i><i class="orbe o4"></i></div>
+    <svg width="0" height="0" style="position:absolute" aria-hidden="true"><defs><linearGradient id="grad-anillo" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#7aa2ff"/><stop offset="1" stop-color="#5be8b0"/></linearGradient></defs></svg>
     <div class="app">
-        <aside class="lateral">
-            <div class="marca">
-                <i>SA</i>
-                <div>Smart Academic<br />Advisor<small>Equipo 6 · TESE</small></div>
-            </div>
-            <div class="nav-etq">Sistema</div>
-            <nav aria-label="Sistema">
-                <a class="@Activo("Home", "Index")" asp-controller="Home" asp-action="Index"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="3" y="3" width="7" height="9" rx="1.5"/><rect x="14" y="3" width="7" height="5" rx="1.5"/><rect x="14" y="12" width="7" height="9" rx="1.5"/><rect x="3" y="16" width="7" height="5" rx="1.5"/></svg>Dashboard</a>
-                <a class="@Activo("Home", "Estadisticas")" asp-controller="Home" asp-action="Estadisticas"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M4 20V10M10 20V4M16 20v-7M22 20H2"/></svg>Estadísticas</a>
-                <a class="@Activo("Alumnos")" asp-controller="Alumnos" asp-action="Index"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="9" cy="8" r="3.5"/><path d="M2.5 20c.8-3.2 3.4-5 6.5-5s5.7 1.8 6.5 5M16 4.6a3.5 3.5 0 0 1 0 6.8M17.5 15.3c2 .6 3.5 2.1 4 4.7"/></svg>Alumnos</a>
-                <a class="@Activo("Materias")" asp-controller="Materias" asp-action="Index"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M4 19.5A2.5 2.5 0 0 1 6.5 17H20V4H6.5A2.5 2.5 0 0 0 4 6.5v13z"/><path d="M4 19.5A2.5 2.5 0 0 0 6.5 22H20v-5"/></svg>Materias</a>
-                <a class="@Activo("Especialidades")" asp-controller="Especialidades" asp-action="Index"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="9"/><path d="M12 3v3M12 18v3M3 12h3M18 12h3M5.6 5.6l2.1 2.1M16.3 16.3l2.1 2.1M18.4 5.6l-2.1 2.1M7.7 16.3l-2.1 2.1"/></svg>Especialidades</a>
+        <aside class="riel">
+            <a class="logo" asp-controller="Home" asp-action="Index" aria-label="Inicio">SA</a>
+            <nav aria-label="Secciones">
+                <a class="ico @Activo("Home", "Index")" asp-controller="Home" asp-action="Index" aria-label="Dashboard"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="3" width="7" height="9" rx="1.5"/><rect x="14" y="3" width="7" height="5" rx="1.5"/><rect x="14" y="12" width="7" height="9" rx="1.5"/><rect x="3" y="16" width="7" height="5" rx="1.5"/></svg><span class="tip">Dashboard</span></a>
+                <a class="ico @Activo("Home", "Estadisticas")" asp-controller="Home" asp-action="Estadisticas" aria-label="Estadísticas"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><path d="M4 20V10M10 20V4M16 20v-7M22 20H2"/></svg><span class="tip">Estadísticas</span></a>
+                <a class="ico @Activo("Alumnos")" asp-controller="Alumnos" asp-action="Index" aria-label="Alumnos"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><circle cx="9" cy="8" r="3.5"/><path d="M2.5 20c.8-3.2 3.4-5 6.5-5s5.7 1.8 6.5 5M16 4.6a3.5 3.5 0 0 1 0 6.8M17.5 15.3c2 .6 3.5 2.1 4 4.7"/></svg><span class="tip">Alumnos</span></a>
+                <a class="ico @Activo("Materias")" asp-controller="Materias" asp-action="Index" aria-label="Materias"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><path d="M4 19.5A2.5 2.5 0 0 1 6.5 17H20V4H6.5A2.5 2.5 0 0 0 4 6.5v13z"/><path d="M4 19.5A2.5 2.5 0 0 0 6.5 22H20v-5"/></svg><span class="tip">Materias</span></a>
+                <a class="ico @Activo("Especialidades")" asp-controller="Especialidades" asp-action="Index" aria-label="Especialidades"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="9"/><path d="M12 3v3M12 18v3M3 12h3M18 12h3M5.6 5.6l2.1 2.1M16.3 16.3l2.1 2.1M18.4 5.6l-2.1 2.1M7.7 16.3l-2.1 2.1"/></svg><span class="tip">Especialidades</span></a>
+                <span class="sep"></span>
+                <a class="ico @Activo("Experto", "Explicacion")" asp-controller="Experto" asp-action="Explicacion" aria-label="Explicación (árboles)"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="5" r="2.5"/><circle cx="5" cy="19" r="2.5"/><circle cx="19" cy="19" r="2.5"/><path d="M12 7.5v4M12 11.5L5.8 16.7M12 11.5l6.2 5.2"/></svg><span class="tip">Explicación (árboles)</span></a>
+                <a class="ico @Activo("Experto", "Trayectoria")" asp-controller="Experto" asp-action="Trayectoria" aria-label="Trayectoria"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><path d="M3 17l5-5 4 4 8-9"/><path d="M15 7h5v5"/></svg><span class="tip">Trayectoria</span></a>
+                <a class="ico @Activo("Experto", "Busqueda")" asp-controller="Experto" asp-action="Busqueda" aria-label="Búsqueda de rutas"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><circle cx="11" cy="11" r="7"/><path d="M21 21l-4.3-4.3"/></svg><span class="tip">Búsqueda de rutas</span></a>
+                <a class="ico @Activo("Experto", "Consola")" asp-controller="Experto" asp-action="Consola" aria-label="Consola lógica"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="4" width="18" height="16" rx="2.5"/><path d="M7 9l3 3-3 3M13 15h4"/></svg><span class="tip">Consola lógica</span></a>
+                <a class="ico @Activo("Automatizacion")" asp-controller="Automatizacion" asp-action="Index" aria-label="Automatización (Logic Apps)"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><path d="M13 2L4 14h7l-1 8 9-12h-7l1-8z"/></svg><span class="tip">Automatización (Logic Apps)</span></a>
+                <span class="sep"></span>
+                <a class="ico @Activo("PortalAlumno")" asp-controller="PortalAlumno" asp-action="Index" aria-label="Portal del alumno"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><path d="M2 9l10-5 10 5-10 5L2 9z"/><path d="M6 11.5V16c0 1.5 3 3 6 3s6-1.5 6-3v-4.5"/></svg><span class="tip">Portal del alumno</span></a>
+                <a class="ico @Activo("PortalDocente")" asp-controller="PortalDocente" asp-action="Index" aria-label="Portal del docente"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="4" width="18" height="12" rx="2"/><path d="M8 20h8M12 16v4"/></svg><span class="tip">Portal del docente</span></a>
+                <a class="ico @Activo("Nosotros")" asp-controller="Nosotros" asp-action="Index" aria-label="Nosotros"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><path d="M12 21s-7-4.4-7-10a4 4 0 0 1 7-2.6A4 4 0 0 1 19 11c0 5.6-7 10-7 10z"/></svg><span class="tip">Nosotros</span></a>
             </nav>
-            <div class="nav-etq">Portales</div>
-            <nav aria-label="Portales">
-                <a class="@Activo("PortalAlumno")" asp-controller="PortalAlumno" asp-action="Index"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M2 9l10-5 10 5-10 5L2 9z"/><path d="M6 11.5V16c0 1.5 3 3 6 3s6-1.5 6-3v-4.5"/></svg>Portal del alumno</a>
-                <a class="@Activo("PortalDocente")" asp-controller="PortalDocente" asp-action="Index"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="3" y="4" width="18" height="12" rx="2"/><path d="M8 20h8M12 16v4"/></svg>Portal del docente</a>
-            </nav>
-            <div class="nav-etq">Equipo</div>
-            <nav aria-label="Equipo">
-                <a class="@Activo("Nosotros")" asp-controller="Nosotros" asp-action="Index"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M12 21s-7-4.4-7-10a4 4 0 0 1 7-2.6A4 4 0 0 1 19 11c0 5.6-7 10-7 10z"/></svg>Nosotros</a>
-            </nav>
-            <div class="estado-lateral">
-                <b>Grupo 5701</b>
-                <span>Programación Lógica y Funcional<br />Núcleo funcional · Parcial 2</span>
-            </div>
+            <span class="estado" title="Sistema experto activo"></span>
         </aside>
-        <main class="contenido">
-            @if (TempData["Mensaje"] is string ok)
-            {
-                <div class="aviso ok">@ok</div>
-            }
-            @if (TempData["Error"] is string mal)
-            {
-                <div class="aviso mal">@mal</div>
-            }
-            @RenderBody()
-        </main>
+        <div class="marco">
+            <header class="barra-sup">
+                <div class="marca-sup">
+                    <span class="sello">SA</span>
+                    <div><b>Smart Academic Advisor</b><small>Sistema experto · Equipo 6 · TESE · Grupo 5701</small></div>
+                </div>
+                <form class="consulta" asp-controller="Experto" asp-action="Consola" method="get" role="search">
+                    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M12 3l1.8 4.6L18.5 9l-4.7 1.4L12 15l-1.8-4.6L5.5 9l4.7-1.4L12 3zM18 15l.9 2.1L21 18l-2.1.9L18 21l-.9-2.1L15 18l2.1-.9L18 15z"/></svg>
+                    <input type="text" name="q" value="@q" placeholder="Pregunta al experto…  recomienda(ana, E)" autocomplete="off" aria-label="Consulta lógica" />
+                    <kbd>Ctrl K</kbd>
+                </form>
+                <div class="acciones-sup">
+                    <label class="fila-interruptor" style="padding:0;gap:8px" title="Animaciones"><span style="font-size:12px;color:var(--suave)">Animaciones</span><span class="interruptor chico azul"><input type="checkbox" id="sw-anim" checked /><span></span></span></label>
+                    <span class="yo"><i>JC</i>Jean Carlo</span>
+                </div>
+            </header>
+            <main class="contenido">
+                @if (TempData["Mensaje"] is string ok)
+                {
+                    <div class="aviso ok">@ok</div>
+                }
+                @if (TempData["Error"] is string mal)
+                {
+                    <div class="aviso mal">@mal</div>
+                }
+                @RenderBody()
+            </main>
+        </div>
     </div>
+    <nav class="dock" aria-label="Accesos rápidos">
+        <i class="pastilla"></i>
+        <a class="@Activo("Home", "Index")" asp-controller="Home" asp-action="Index">Dashboard</a>
+        <a class="@Activo("Experto", "Explicacion")" asp-controller="Experto" asp-action="Explicacion">Explicación</a>
+        <a class="@Activo("Experto", "Trayectoria")" asp-controller="Experto" asp-action="Trayectoria">Trayectoria</a>
+        <a class="@Activo("Experto", "Busqueda")" asp-controller="Experto" asp-action="Busqueda">Búsqueda</a>
+        <a class="@Activo("Automatizacion")" asp-controller="Automatizacion" asp-action="Index">Automatización</a>
+        <a class="mas" asp-controller="Alumnos" asp-action="Crear" aria-label="Nuevo alumno"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round"><path d="M12 5v14M5 12h14"/></svg></a>
+    </nav>
     <script src="~/js/site.js" asp-append-version="true"></script>
 </body>
 </html>

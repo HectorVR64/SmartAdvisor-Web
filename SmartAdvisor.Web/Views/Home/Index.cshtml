@@ -17,11 +17,11 @@
 <section class="hero">
     <div class="hero-grid">
         <div>
-            <span class="kicker"><i></i> Dashboard · Parcial 2</span>
-            <h1>El asesor académico que <em>sí recomienda</em> con datos.</h1>
-            <p class="lead">Promedios por área, avance de créditos e intereses procesados con consultas LINQ para recomendar a cada alumno la especialidad donde más puede brillar.</p>
+            <span class="kicker"><i></i> Sistema experto · Parcial 4</span>
+            <h1>El asesor académico que <em>razona y explica</em> cada recomendación.</h1>
+            <p class="lead">Motor de inferencia con recursividad, trayectorias por búsqueda en espacio de estados, árboles que explican cada conclusión y un flujo en Azure Logic Apps que recalcula todo cuando llega un alumno nuevo.</p>
             <div class="hero-meta">
-                <span>ASP.NET Core</span><span>Azure Functions</span><span>LINQ · C#</span><span>JSON</span><span>24 pruebas</span>
+                <span>Cláusulas de Horn</span><span>Recursividad</span><span>BFS · DFS · A*</span><span>Azure Functions</span><span>Logic Apps</span>
             </div>
             <div class="hero-meta">
                 <span>Procesado por: @Model.Resultado.Origen</span>
@@ -51,6 +51,73 @@
     <div class="tarjeta kpi"><div class="icono" style="background:var(--azul-suave);color:var(--azul)"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M4 19.5A2.5 2.5 0 0 1 6.5 17H20V4H6.5A2.5 2.5 0 0 0 4 6.5v13z"/><path d="M4 19.5A2.5 2.5 0 0 0 6.5 22H20v-5"/></svg></div><span>Total materias</span><b>@r.TotalMaterias</b><small>@r.CreditosPlan créditos en el plan · Sum()</small></div>
     <div class="tarjeta kpi"><div class="icono" style="background:var(--ambar-suave);color:var(--ambar)"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="9"/><path d="M12 3v3M12 18v3M3 12h3M18 12h3"/></svg></div><span>Total especialidades</span><b>@r.TotalEspecialidades</b><small>@r.TotalCursos cursos · @r.TotalCertificaciones certificaciones</small></div>
     <div class="tarjeta kpi"><div class="icono" style="background:var(--rojo-suave);color:var(--rojo)"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M12 3l2.7 5.6 6.1.8-4.5 4.2 1.1 6L12 16.7 6.6 19.6l1.1-6L3.2 9.4l6.1-.8L12 3z"/></svg></div><span>Promedio general</span><b>@Fmt.Dec(r.PromedioGeneral)</b><small>mín. @Fmt.Dec(a.EstadisticaPromedios.Min) · máx. @Fmt.Dec(a.EstadisticaPromedios.Max) · Aggregate()</small></div>
+</section>
+
+
+@{
+    string Ini(string n) => string.Concat(n.Split(' ', StringSplitOptions.RemoveEmptyEntries).Take(2).Select(w => w[0])).ToUpperInvariant();
+    var lista = a.Alumnos.OrderBy(x => x.Nombre).ToList();
+    var reproductor = System.Text.Json.JsonSerializer.Serialize(lista.Select(x => new {
+        i = Ini(x.Nombre), e = Fmt.Estado(x.Recomendacion.Estado), n = x.Nombre,
+        s = $"Promedio {Fmt.Dec(x.Promedio)} · avance {Fmt.Dec(x.AvancePct)}%",
+        r = string.IsNullOrEmpty(x.Recomendacion.Especialidad) ? "Sin recomendación" : x.Recomendacion.Especialidad,
+        p = (int)Math.Round(Math.Clamp(x.AvancePct, 0m, 100m)) }));
+    var pctRec = (int)Porc(conRec);
+}
+<section class="bento">
+    <article class="tarjeta c4">
+        <div class="etq-mini">Alumnos con especialidad recomendada <span class="chip-estado">en vivo</span></div>
+        <div class="anillo" style="--p:@pctRec">
+            <svg viewBox="0 0 120 120"><circle class="base" cx="60" cy="60" r="50" pathLength="100"/><circle class="valor" cx="60" cy="60" r="50" pathLength="100"/></svg>
+            <div class="centro"><b>@pctRec<small>%</small></b><span>Cobertura</span></div>
+        </div>
+        <p class="nota" style="text-align:center">@conRec de @r.TotalAlumnos alumnos tienen una especialidad que el motor puede demostrar.</p>
+    </article>
+    <article class="tarjeta c5">
+        <div class="etq-mini">Recorrer expedientes <span class="vivo-tag">DEMO</span></div>
+        <div class="reproductor" data-reproductor="@reproductor" style="margin-top:12px">
+            <div class="portada" data-etq="">AL</div>
+            <div>
+                <small class="nota" data-r-esp style="margin:0"></small>
+                <h3 data-r-nombre>—</h3>
+                <span class="nota" data-r-sub style="margin:0"></span>
+                <div class="progreso"><i></i></div>
+                <div class="controles">
+                    <button type="button" data-ant aria-label="Anterior"><svg viewBox="0 0 24 24" fill="currentColor"><path d="M6 5h2v14H6zM20 5v14L9 12z"/></svg></button>
+                    <button type="button" class="principal" data-play aria-label="Reproducir"><svg viewBox="0 0 24 24" fill="currentColor"><path d="M7 4l13 8-13 8z"/></svg></button>
+                    <button type="button" data-sig aria-label="Siguiente"><svg viewBox="0 0 24 24" fill="currentColor"><path d="M18 5h-2v14h2zM4 5v14l11-7z"/></svg></button>
+                </div>
+            </div>
+        </div>
+    </article>
+    <article class="tarjeta c3 vivo-verde">
+        <div class="etq-mini">Automatización</div>
+        <div class="sobre"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M13 2L4 14h7l-1 8 9-12h-7l1-8z"/></svg></div>
+        <b style="font-size:17px;display:block">Nuevo alumno → plan</b>
+        <small>Logic App: recalcula la trayectoria y genera el plan académico.</small>
+        <p style="margin:12px 0 0"><a class="boton" asp-controller="Automatizacion" asp-action="Index">Abrir flujo</a></p>
+    </article>
+    <article class="tarjeta c4 vivo-azul">
+        <div class="etq-mini">Sistema experto</div>
+        <div class="grande-num" style="margin-top:8px">3<small>capas</small></div>
+        <small>Funcional (LINQ) · Lógica (Horn) · Experto (árboles y búsqueda).</small>
+        <div class="fila-interruptor"><span>Explicar cada recomendación</span><label class="interruptor"><input type="checkbox" checked disabled /><span></span></label></div>
+        <div class="fila-interruptor"><span>Búsqueda A* de trayectorias</span><label class="interruptor"><input type="checkbox" checked disabled /><span></span></label></div>
+    </article>
+    <article class="tarjeta c4">
+        <div class="etq-mini">Avance medio del plan</div>
+        <div class="grande-num" style="margin-top:8px">@Fmt.Dec(avanceMedio)<small>%</small></div>
+        <svg class="spark" viewBox="0 0 200 44" preserveAspectRatio="none" style="--largo:260"><path d="M0 36 C 20 34, 30 20, 50 24 S 85 38, 105 22 S 150 4, 175 12 S 195 8, 200 6"/></svg>
+        <div class="puntos">@for (var i = 0; i < 20; i++) { var cls = i < (int)Math.Round(avanceMedio / 5m) ? "" : "r"; <i class="@cls" style="--i:@i"></i> }</div>
+    </article>
+    <article class="tarjeta c4">
+        <div class="etq-mini">Ir directo a…</div>
+        <div class="capas" style="margin-top:10px">
+            <a class="capa" asp-controller="Experto" asp-action="Explicacion"><b>Explicación</b><span>Árbol de inferencia de cada recomendación</span></a>
+            <a class="capa" asp-controller="Experto" asp-action="Trayectoria"><b>Trayectoria</b><span>Plan por periodos y rutas alternativas</span></a>
+            <a class="capa" asp-controller="Experto" asp-action="Busqueda"><b>Búsqueda</b><span>BFS · DFS · A* sobre el espacio de estados</span></a>
+        </div>
+    </article>
 </section>
 
 <section class="tarjeta">

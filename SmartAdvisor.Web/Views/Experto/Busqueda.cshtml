@@ -1,0 +1,76 @@
+@model ExpertoVm
+@{
+    ViewData["Title"] = "Búsqueda de rutas";
+    var e = Model.Expediente; var t = e.Trayectoria;
+}
+<div class="encabezado">
+    <div><h1>Espacio de búsqueda</h1><p class="sub">Estado = materias aprobadas · operador = cursar hasta K materias disponibles · meta = plan completo · costo = periodos.</p></div>
+    <div class="meta">@(e.Especialidad ?? "Sin especialidad")</div>
+</div>
+<partial name="_Selector" model="Model" />
+@if (t is null)
+{
+    <section class="tarjeta"><p class="vacio">Sin especialidad objetivo no hay espacio de búsqueda.</p></section>
+}
+else
+{
+    var maxGen = Math.Max(1, t.Estrategias.Max(s => s.NodosGenerados));
+    <section class="tarjeta">
+        <h2>Comparación de estrategias <em>mismo problema, distinto esfuerzo</em></h2>
+        <div class="comp">
+            @foreach (var s in t.Estrategias)
+            {
+                <div class="comp-fila">
+                    <div><b>@s.Estrategia</b><small>@s.Descripcion</small></div>
+                    <div class="dobles">
+                        <div class="barra"><span class="azul" style="width:@(100 * s.NodosGenerados / maxGen)%"><b>@s.NodosGenerados generados</b></span></div>
+                        <div class="barra"><span class="verde" style="width:@(100 * s.NodosExpandidos / maxGen)%"><b>@s.NodosExpandidos expandidos</b></span></div>
+                        <small>@(s.Encontrada ? $"Solución en {s.Periodos} periodos" : "Sin solución")</small>
+                    </div>
+                </div>
+            }
+        </div>
+    </section>
+    <section class="tarjeta">
+        <h2>Árbol de búsqueda de A* <em>@(t.ArbolTruncado ? "primeros nodos" : "completo")</em></h2>
+        @{
+            var niveles = t.Arbol.GroupBy(n => n.Nivel).OrderBy(g => g.Key).ToList();
+            const int W = 150, H = 54, GX = 18, GY = 46;
+            var pos = new Dictionary<int, (int x, int y)>();
+            var maxCol = niveles.Count == 0 ? 1 : niveles.Max(g => g.Count());
+            var ancho = Math.Max(760, maxCol * (W + GX) + 20);
+            foreach (var g in niveles)
+            {
+                var lst = g.ToList(); var total = lst.Count * (W + GX) - GX; var x0 = (ancho - total) / 2;
+                for (var i = 0; i < lst.Count; i++) pos[lst[i].Id] = (x0 + i * (W + GX), 14 + g.Key * (H + GY));
+            }
+            var alto = 28 + niveles.Count * (H + GY);
+        }
+        <div class="lienzo">
+            <svg viewBox="0 0 @ancho @alto" width="@ancho" height="@alto" role="img" aria-label="Árbol de búsqueda">
+                @foreach (var n in t.Arbol.Where(n => n.Padre is not null && pos.ContainsKey(n.Padre.Value)))
+                {
+                    var a = pos[n.Padre!.Value]; var b = pos[n.Id];
+                    <path class="enlace @(n.EnRuta ? "ruta" : "")" style="--i:@n.Id" d="M@(a.x + W / 2) @(a.y + H) C @(a.x + W / 2) @(a.y + H + GY / 2), @(b.x + W / 2) @(b.y - GY / 2), @(b.x + W / 2) @b.y" pathLength="1" />
+                }
+                @foreach (var n in t.Arbol)
+                {
+                    var p = pos[n.Id];
+                    <g transform="translate(@p.x @p.y)"><g class="n @(n.Tipo) @(n.EnRuta ? "ruta" : "")" style="--i:@n.Id">
+                        <title>@n.Accion · pendientes: @n.Pendientes</title>
+                        <rect width="@W" height="@H" rx="14" />
+                        <text x="10" y="22">@(n.Accion.Length > 22 ? n.Accion[..21] + "…" : n.Accion)</text>
+                        <text class="t2" x="10" y="40">@n.Pendientes pendientes · @n.Tipo</text>
+                    </g></g>
+                }
+            </svg>
+        </div>
+        <div class="leyenda-b">
+            <span><i style="background:rgba(167,139,250,.3);border-color:#b39dff"></i>raíz</span>
+            <span><i style="background:rgba(91,140,255,.3);border-color:#7aa2ff"></i>expandido</span>
+            <span><i style="border-style:dashed;border-color:#888"></i>frontera</span>
+            <span><i style="background:rgba(91,232,176,.4);border-color:#5be8b0"></i>meta</span>
+            <span>Línea azul animada = ruta óptima</span>
+        </div>
+    </section>
+}

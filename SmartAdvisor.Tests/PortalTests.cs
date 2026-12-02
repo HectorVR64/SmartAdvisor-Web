@@ -37,7 +37,7 @@ public class PortalTests
 
     [Theory]
     [InlineData(null)]
-    [InlineData(-1.0)]
+    [InlineData(-1)]
     [InlineData(100.5)]
     public void ValidarCalificacion_rechaza_valores_fuera_de_0_a_100(double? nota)
     {

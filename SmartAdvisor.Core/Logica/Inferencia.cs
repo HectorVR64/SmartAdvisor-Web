@@ -15,6 +15,14 @@ public sealed record ResultadoInferencia(
     IReadOnlyList<MateriaInferida> MateriasSugeridas,
     string Explicacion);
 
+public sealed record ActividadRefuerzo(string Id, string Nombre);
+public sealed record TemaRefuerzo(string Id, string Nombre, IReadOnlyList<ActividadRefuerzo> Actividades);
+public sealed record MateriaRefuerzo(
+    string Id, string Nombre, decimal? Calificacion, string Nivel,
+    IReadOnlyList<TemaRefuerzo> Temas, IReadOnlyList<MateriaInferida> Bloquea, string Prueba);
+public sealed record ResultadoRefuerzo(
+    string AlumnoId, string Alumno, IReadOnlyList<MateriaRefuerzo> Materias, string Explicacion);
+
 public sealed record RespuestaConsulta(
     string Consulta, bool Demostrada, IReadOnlyList<SolucionConsulta> Soluciones);
 
@@ -48,9 +56,9 @@ public static class Inferencia
     /// Inferencia completa para un alumno. Las REGLAS deciden qué especialidades se pueden demostrar;
     /// si hay varias y se entrega afinidadDe (función del Core funcional), esa afinidad las ordena.
     /// </summary>
-    public static ResultadoInferencia Inferir(BaseConocimiento kb, string alumno, Func<string, decimal?>? afinidadDe = null)
+    public static ResultadoInferencia Inferir(BaseConocimiento kb, string alumno, Func<string, decimal?>? afinidadDe = null, Motor? motorExterno = null)
     {
-        var motor = new Motor(kb.Clausulas);
+        var motor = motorExterno ?? new Motor(kb.Clausulas);
         var nombreAlumno = kb.NombreDe(alumno);
 
         // ¿qué especialidad se recomienda?  recomienda(alumno, E)
@@ -89,6 +97,54 @@ public static class Inferencia
 
         return new ResultadoInferencia(alumno, nombreAlumno, recomendada, recomendables, condicionadas, materias,
             Explicar(nombreAlumno, recomendada, recomendables, condicionadas, materias));
+    }
+
+    /// <summary>
+    /// Refuerzo académico: si el alumno reprobó una materia, el motor demuestra qué temas repasar,
+    /// con qué actividades, qué nivel de urgencia tiene y qué materias futuras quedan bloqueadas.
+    /// </summary>
+    public static ResultadoRefuerzo Refuerzo(BaseConocimiento kb, string alumno, Motor? motorExterno = null)
+    {
+        var motor = motorExterno ?? new Motor(kb.Clausulas);
+        var nombre = kb.NombreDe(alumno);
+        var m = new Variable("M");
+
+        var materias = motor.Resolver($"necesita_refuerzo({alumno}, M)")
+            .Select(s => s.Valor(m).ToString())
+            .Distinct()
+            .OrderBy(x => x, StringComparer.Ordinal)
+            .Select(mid =>
+            {
+                var cal = motor.Resolver($"calificacion({alumno}, {mid}, C)").FirstOrDefault();
+                var nivel = motor.Resolver($"nivel_refuerzo({alumno}, {mid}, N)").FirstOrDefault();
+                var t = new Variable("T"); var ac = new Variable("Ac"); var b = new Variable("B");
+
+                var temas = motor.Resolver($"refuerzo({alumno}, {mid}, T, Ac)")
+                    .Select(s => (Tema: s.Valor(t).ToString(), Act: s.Valor(ac).ToString()))
+                    .GroupBy(x => x.Tema)
+                    .Select(g => new TemaRefuerzo(g.Key, kb.NombreDe(g.Key),
+                        g.Select(x => new ActividadRefuerzo(x.Act, kb.NombreDe(x.Act))).DistinctBy(x => x.Id).ToList()))
+                    .ToList();
+
+                var bloquea = motor.Resolver($"bloquea({alumno}, B, {mid})")
+                    .Select(s => s.Valor(b).ToString())
+                    .Distinct().OrderBy(x => x, StringComparer.Ordinal)
+                    .Select(x => new MateriaInferida(x, kb.NombreDe(x), ""))
+                    .ToList();
+
+                return new MateriaRefuerzo(mid, kb.NombreDe(mid),
+                    cal is null ? null : decimal.Parse(cal.Valor(new Variable("C")).ToString(), System.Globalization.CultureInfo.InvariantCulture),
+                    nivel is null ? "sin nivel" : nivel.Valor(new Variable("N")).ToString(),
+                    temas, bloquea, nivel?.TextoPrueba() ?? "");
+            })
+            .ToList();
+
+        var texto = materias.Count == 0
+            ? $"{nombre}: no tiene materias reprobadas, no necesita refuerzo."
+            : $"{nombre}: necesita refuerzo en " + string.Join("; ", materias.Select(x =>
+                $"{x.Nombre} (calificación {x.Calificacion}, nivel {x.Nivel}): repasar {string.Join(", ", x.Temas.Select(tm => tm.Nombre))}" +
+                (x.Bloquea.Count > 0 ? $"; mientras no la apruebe queda bloqueada {string.Join(", ", x.Bloquea.Select(y => y.Nombre))}" : ""))) + ".";
+        return new ResultadoRefuerzo(alumno, nombre, materias, texto);
     }
 
     private static EspecialidadInferida Especialidad(BaseConocimiento kb, Solucion s, Func<string, decimal?>? afinidadDe)

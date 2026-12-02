@@ -1,0 +1,78 @@
+{
+  "$schema": "https://schema.management.azure.com/providers/Microsoft.Logic/schemas/2016-06-01/workflowdefinition.json#",
+  "contentVersion": "1.0.0.0",
+  "parameters": {
+    "urlFunciones": {
+      "type": "String",
+      "defaultValue": "https://func-advisor-jcperez.azurewebsites.net"
+    }
+  },
+  "triggers": {
+    "NuevoAlumno": {
+      "type": "Request",
+      "kind": "Http",
+      "inputs": {
+        "method": "POST",
+        "schema": {
+          "type": "object",
+          "properties": {
+            "alumnoId": { "type": "string" },
+            "datos": { "type": "object" },
+            "especialidad": { "type": ["string", "null"] },
+            "maxPorPeriodo": { "type": "integer" }
+          },
+          "required": ["alumnoId", "datos"]
+        }
+      }
+    }
+  },
+  "actions": {
+    "RecalcularTrayectoria": {
+      "type": "Http",
+      "runAfter": {},
+      "inputs": {
+        "method": "POST",
+        "uri": "@{parameters('urlFunciones')}/api/trayectoria/@{triggerBody()?['alumnoId']}",
+        "headers": { "Content-Type": "application/json" },
+        "body": "@triggerBody()"
+      }
+    },
+    "GenerarPlanAcademico": {
+      "type": "Http",
+      "runAfter": { "RecalcularTrayectoria": ["Succeeded"] },
+      "inputs": {
+        "method": "POST",
+        "uri": "@{parameters('urlFunciones')}/api/plan/@{triggerBody()?['alumnoId']}",
+        "headers": { "Content-Type": "application/json" },
+        "body": "@triggerBody()"
+      }
+    },
+    "Responder": {
+      "type": "Response",
+      "kind": "Http",
+      "runAfter": { "GenerarPlanAcademico": ["Succeeded"] },
+      "inputs": {
+        "statusCode": 200,
+        "headers": { "Content-Type": "application/json" },
+        "body": {
+          "alumnoId": "@{triggerBody()?['alumnoId']}",
+          "trayectoria": "@body('RecalcularTrayectoria')",
+          "plan": "@body('GenerarPlanAcademico')"
+        }
+      }
+    },
+    "ResponderError": {
+      "type": "Response",
+      "kind": "Http",
+      "runAfter": {
+        "RecalcularTrayectoria": ["Failed", "TimedOut"],
+        "GenerarPlanAcademico": ["Failed", "TimedOut"]
+      },
+      "inputs": {
+        "statusCode": 502,
+        "body": { "error": "Falló una función del sistema experto", "detalle": "@{coalesce(actions('RecalcularTrayectoria')?['outputs']?['body'], actions('GenerarPlanAcademico')?['outputs']?['body'])}" }
+      }
+    }
+  },
+  "outputs": {}
+}

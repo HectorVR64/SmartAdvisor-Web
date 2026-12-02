@@ -1,0 +1,21 @@
+@model SmartAdvisor.Core.Experto.NodoInferencia
+@{
+    var tiene = Model.Hijos.Count > 0;
+    var tipo = Model.Tipo switch { "regla" => "regla", "hecho" => "hecho", "negacion" => "no (falla)", "comparacion" => "compara", _ => "unifica" };
+}
+<li>
+    @if (tiene)
+    {
+        <button type="button" class="nodo @Model.Tipo" data-abre title="@Model.Regla">
+            <svg class="flecha-n" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round"><path d="M9 6l6 6-6 6"/></svg>
+            <span class="tipo">@tipo</span><span class="frase">@Model.Texto</span>
+        </button>
+        <div class="pliega"><ul>
+            @foreach (var h in Model.Hijos) { <partial name="_Nodo" model="h" /> }
+        </ul></div>
+    }
+    else
+    {
+        <span class="nodo @Model.Tipo"><span class="tipo">@tipo</span><span class="frase">@Model.Texto</span></span>
+    }
+</li>

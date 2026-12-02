@@ -16,6 +16,7 @@ namespace SmartAdvisor.Functions;
 ///   GET /api/inferencia                  -> inferencia de todos los alumnos
 ///   GET /api/inferencia/{alumno}         -> "¿qué especialidad se recomienda?" y "¿qué materias debería cursar?"
 ///                                           ({alumno} puede ser ana o ALU-001)
+///   GET /api/refuerzo/{alumno}           -> si reprobó una materia: temas y actividades para repasar, nivel y materias bloqueadas
 ///   GET /api/logica/consulta?q=...       -> consulta libre, p. ej. q=recomienda(ana,E)
 ///   GET /api/logica/base                 -> hechos y reglas cargados
 /// </summary>
@@ -45,6 +46,20 @@ public class AcademicInferenceFunction
         return atomo is null
             ? Json(new { error = $"No existe el alumno {alumno} en la base de hechos." }, 404)
             : Json(InferirDe(atomo, datos));
+    }
+
+    [Function("RefuerzoAcademico")]
+    public IActionResult Refuerzo(
+        [HttpTrigger(AuthorizationLevel.Anonymous, "get", Route = "refuerzo/{alumno?}")] HttpRequest req,
+        string? alumno)
+    {
+        if (string.IsNullOrWhiteSpace(alumno))
+            return Json(_kb.IdsAlumno.Values.Select(a => Inferencia.Refuerzo(_kb, a)).ToList());
+
+        var atomo = _kb.AtomoDeAlumno(alumno);
+        return atomo is null
+            ? Json(new { error = $"No existe el alumno {alumno} en la base de hechos." }, 404)
+            : Json(Inferencia.Refuerzo(_kb, atomo));
     }
 
     [Function("ConsultaLogica")]

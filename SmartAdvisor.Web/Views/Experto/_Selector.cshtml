@@ -1,0 +1,41 @@
+@model ExpertoVm
+@{
+    var accion = ViewContext.RouteData.Values["action"]?.ToString() ?? "Explicacion";
+}
+<section class="tarjeta">
+    <div class="filtros">
+        <div style="min-width:0">
+            <div class="etq-mini" style="margin-bottom:8px">Alumno</div>
+            <div class="selector">
+                @foreach (var a in Model.Alumnos)
+                {
+                    <a class="chip-link @(a.Id == Model.Expediente.AlumnoId ? "on" : "")" asp-controller="Experto" asp-action="@accion" asp-route-id="@a.Id" asp-route-k="@Model.K" asp-route-esp="@Model.EspSeleccionada">@a.Nombre</a>
+                }
+            </div>
+        </div>
+        @if (accion != "Explicacion")
+        {
+            <form method="get" asp-controller="Experto" asp-action="@accion" asp-route-id="@Model.Expediente.AlumnoId" class="en-linea" style="margin-left:auto">
+                <label>Especialidad meta
+                    <select name="esp" onchange="this.form.submit()">
+                        <option value="">Recomendada por el motor</option>
+                        @foreach (var e in Model.Especialidades)
+                        {
+                            <option value="@e.Id" selected="@(string.Equals(Model.EspSeleccionada, e.Id, StringComparison.OrdinalIgnoreCase))">@e.Nombre</option>
+                        }
+                    </select>
+                </label>
+                <label>Materias por periodo
+                    <span class="stepper">
+                        @for (var i = 1; i <= 4; i++)
+                        {
+                            <a class="@(i == Model.K ? "on" : "")" asp-controller="Experto" asp-action="@accion" asp-route-id="@Model.Expediente.AlumnoId" asp-route-esp="@Model.EspSeleccionada" asp-route-k="@i">@i</a>
+                        }
+                    </span>
+                </label>
+            </form>
+        }
+    </div>
+    @if (Model.Aviso is string av) { <p class="nota">@av</p> }
+    <p class="nota"><span class="sello-origen @(Model.Origen.Contains("local", StringComparison.OrdinalIgnoreCase) ? "local" : "")">Calculado por: @Model.Origen</span></p>
+</section>

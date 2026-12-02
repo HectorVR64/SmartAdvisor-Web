@@ -1,0 +1,51 @@
+@model ExpertoVm
+@{
+    ViewData["Title"] = "Trayectoria";
+    var e = Model.Expediente; var t = e.Trayectoria;
+}
+<div class="encabezado">
+    <div><h1>Trayectoria académica</h1><p class="sub">El plan más corto para cerrar la especialidad respetando prerrequisitos.</p></div>
+    <div class="meta"><span class="insignia @e.Estado">@Fmt.Estado(e.Estado)</span> @(e.Especialidad ?? "Sin especialidad")</div>
+</div>
+<partial name="_Selector" model="Model" />
+@if (t is null)
+{
+    <section class="tarjeta"><p class="vacio">Sin especialidad objetivo no hay trayectoria que calcular.</p></section>
+}
+else
+{
+    <section class="kpis">
+        <div class="tarjeta kpi"><span>Periodos</span><b>@t.Periodos.Count</b><small>con @t.MaxPorPeriodo materias máx.</small></div>
+        <div class="tarjeta kpi"><span>Materias por cursar</span><b>@t.TotalMaterias</b><small>@t.TotalCreditos créditos</small></div>
+        <div class="tarjeta kpi"><span>Rutas óptimas</span><b>@t.RutasOptimas</b><small>distintas con el mismo costo</small></div>
+        <div class="tarjeta kpi"><span>Estrategia</span><b style="font-size:26px">A*</b><small>heurística admisible</small></div>
+    </section>
+    <section class="tarjeta">
+        <h2>Línea de tiempo <em>@t.Resumen</em></h2>
+        @if (t.Periodos.Count == 0) { <p class="vacio">No hay materias pendientes: la especialidad ya está completa.</p> }
+        <div class="timeline">
+            @foreach (var p in t.Periodos)
+            {
+                <article class="periodo" style="--i:@(p.Numero - 1)">
+                    <span class="num-p">@p.Numero</span><h3>@p.Periodo</h3><span class="cred">@p.Creditos créditos</span>
+                    @foreach (var m in p.Materias)
+                    {
+                        <div class="mat @m.Area"><span class="clave">@m.Clave</span><b>@m.Nombre</b><small>@m.Razon</small></div>
+                    }
+                </article>
+            }
+        </div>
+    </section>
+    <section class="tarjeta revelar">
+        <h2>Rutas alternativas <em>otras especialidades como meta</em></h2>
+        @foreach (var a in t.Alternativas)
+        {
+            <div class="alt @(a.EspecialidadId == t.EspecialidadId ? "sel" : "")">
+                <a asp-action="Trayectoria" asp-route-id="@e.AlumnoId" asp-route-esp="@a.EspecialidadId" asp-route-k="@Model.K">@a.Especialidad</a>
+                <span class="insignia @a.Estado">@Fmt.Estado(a.Estado)</span>
+                <div class="barra"><span class="azul" style="width:@(Math.Min(100, a.Periodos * 20))%"></span></div>
+                <span>@a.Pendientes mat.</span><span>@a.Periodos per.</span>
+            </div>
+        }
+    </section>
+}

@@ -1,0 +1,74 @@
+@model ExpertoVm
+@{
+    ViewData["Title"] = "Explicación";
+    var e = Model.Expediente; var m = e.Metricas;
+}
+<div class="encabezado">
+    <div><h1>¿Por qué lo recomienda el sistema?</h1><p class="sub">Cada conclusión se demuestra con un <b>árbol de inferencia</b>: hojas = hechos, nodos = reglas.</p></div>
+    <div class="meta"><span class="insignia @e.Estado">@Fmt.Estado(e.Estado)</span> @(e.Especialidad ?? "Sin especialidad")</div>
+</div>
+<partial name="_Selector" model="Model" />
+
+<section class="tarjeta">
+    <h2>Control del motor <em>recursividad + límite de inferencias</em></h2>
+    <div class="metricas">
+        <div><b>@m.Inferencias</b><small>inferencias</small></div>
+        <div><b>@m.Unificaciones</b><small>unificaciones</small></div>
+        <div><b>@m.ProfundidadMaxima</b><small>profundidad máx.</small></div>
+        <div><b>@m.Hechos</b><small>hechos</small></div>
+        <div><b>@m.Reglas</b><small>reglas</small></div>
+        <div><b>@m.ReglasRecursivas</b><small>recursivas</small></div>
+    </div>
+</section>
+
+@if (e.Explicaciones.Count == 0)
+{
+    <section class="tarjeta"><p class="vacio">El motor no pudo demostrar ninguna especialidad para este alumno; abajo se explica por qué no.</p></section>
+}
+@{ var n = 0; }
+@foreach (var x in e.Explicaciones)
+{
+    n++;
+    var id = "arbol" + n;
+    <section class="tarjeta revelar">
+        <h2>@x.Titulo <em>árbol de inferencia</em></h2>
+        <div class="porque">@x.Resumen</div>
+        <div class="leyenda">
+            <span class="nodo regla"><span class="tipo">regla</span>se aplicó una regla</span>
+            <span class="nodo hecho"><span class="tipo">hecho</span>dato de la base</span>
+            <span class="nodo comparacion"><span class="tipo">compara</span>comparación</span>
+            <span class="nodo negacion"><span class="tipo">no (falla)</span>negación por fallo</span>
+            <button type="button" class="boton sec peq" data-expandir="1" data-destino="@id">Expandir todo</button>
+            <button type="button" class="boton sec peq" data-expandir="0" data-destino="@id">Contraer</button>
+        </div>
+        <ul class="arbol" id="@id"><partial name="_Nodo" model="x.Arbol" /></ul>
+    </section>
+}
+
+@if (e.PorQueNo.Count > 0)
+{
+    <section class="tarjeta revelar">
+        <h2>¿Por qué NO se recomienda? <em>explicación negativa</em></h2>
+        @foreach (var p in e.PorQueNo)
+        {
+            <div class="porque"><b>@p.Pregunta</b><br />@p.Descripcion <code>@p.Regla</code></div>
+            var i = 0;
+            foreach (var c in p.Condiciones)
+            {
+                <div class="cond @c.Estado" style="--i:@(i++)"><i>@(c.Estado == "cumple" ? "✓" : c.Estado == "falla" ? "✗" : "·")</i>@c.Texto</div>
+            }
+        }
+    </section>
+}
+
+@if (e.Materias.Count > 0)
+{
+    <section class="tarjeta revelar">
+        <h2>Materias de @e.Especialidad <em>aprobada · en curso · sugerida · bloqueada</em></h2>
+        @{ var j = 0; }
+        @foreach (var x in e.Materias)
+        {
+            <div class="mat-estado" style="--i:@(j++)"><div><b>@x.Nombre</b><small>@x.Razon</small></div><span class="insignia @x.Estado">@x.Estado.Replace("-", " ")</span></div>
+        }
+    </section>
+}
